@@ -1,0 +1,19 @@
+{
+  "id": "satoshi-fx",
+  "title": "Satoshi FX — Живая природа",
+  "description": "Experimental procedural scene effects and declarative SFX presets",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13",
+    "maximum": "13"
+  },
+  "authors": [
+    {
+      "name": "Satoshi Workshop"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.mjs"
+  ]
+}
