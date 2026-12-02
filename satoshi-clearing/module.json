@@ -2,7 +2,7 @@
   "id": "satoshi-clearing",
   "title": "Satoshi — Поляна трёх троп",
   "description": "Управляемая живая лесная поляна: состояния, видео, эффекты и звуки.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "compatibility": {
     "minimum": "13",
     "verified": "13.351",
@@ -16,16 +16,14 @@
   "esmodules": [
     "scripts/main.mjs"
   ],
-  "styles": [
-    "styles/panel.css"
-  ],
+  "styles": [],
   "relationships": {
     "requires": [
       {
         "id": "satoshi-fx",
         "type": "module",
         "compatibility": {
-          "minimum": "0.1.0"
+          "minimum": "0.2.0"
         },
         "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/module.json"
       }
@@ -33,6 +31,29 @@
   },
   "url": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/tree/main/modules/satoshi-clearing",
   "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-clearing/module.json",
-  "download": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-clearing/0.1.1/satoshi-clearing.zip",
-  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/blob/main/modules/satoshi-clearing/README.md"
+  "download": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-clearing/0.2.0/satoshi-clearing.zip",
+  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/blob/main/modules/satoshi-clearing/README.md",
+  "packs": [
+    {
+      "name": "adventures",
+      "label": "Поляна трёх троп — приключение",
+      "path": "packs/adventures",
+      "type": "Adventure",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Мастерская Сатоши — Поляна",
+      "sorting": "m",
+      "color": "#485c47",
+      "packs": [
+        "adventures"
+      ],
+      "folders": []
+    }
+  ]
 }

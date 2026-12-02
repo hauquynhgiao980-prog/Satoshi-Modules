@@ -1,11 +1,11 @@
 {
   "id": "satoshi-fx",
-  "title": "Satoshi FX — Живая природа",
-  "description": "Experimental procedural scene effects and declarative SFX presets",
-  "version": "0.1.0",
+  "title": "Satoshi FX — Мастерская Сатоши",
+  "description": "Общий движок визуальных эффектов и единый режиссёрский пульт мастера. Не добавляет кнопок в левую панель сцены.",
+  "version": "0.2.0",
   "compatibility": {
     "minimum": "13",
-    "verified": "13",
+    "verified": "13.351",
     "maximum": "13"
   },
   "authors": [
@@ -14,10 +14,37 @@
     }
   ],
   "esmodules": [
-    "scripts/main.mjs"
+    "scripts/main.mjs",
+    "scripts/director.mjs"
   ],
   "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/module.json",
-  "download": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/0.1.0/satoshi-fx.zip",
+  "download": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/0.2.0/satoshi-fx.zip",
   "url": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/tree/main/modules/satoshi-fx",
-  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/blob/main/modules/satoshi-fx/README.md"
+  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/blob/main/modules/satoshi-fx/README.md",
+  "styles": [
+    "styles/director.css"
+  ],
+  "packs": [
+    {
+      "name": "macros",
+      "label": "Пульт мастера",
+      "path": "packs/macros",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Мастерская Сатоши",
+      "sorting": "m",
+      "color": "#485c47",
+      "packs": [
+        "macros"
+      ],
+      "folders": []
+    }
+  ]
 }
