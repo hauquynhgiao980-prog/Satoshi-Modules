@@ -1,12 +1,12 @@
 # Satoshi Clearing — Поляна трёх троп
 
-Version 0.1.0 alpha. Foundry VTT 13 (13.351 target); requires Satoshi FX 0.1.0. Code only; private map/audio/video assets are not published in this repository.
+Version 0.1.1 alpha. Foundry VTT 13 (13.351 target); requires Satoshi FX 0.1.0. Code only; private map/audio/video assets are not published in this repository.
 
 ## Setup
 
-1. Install the module into Data/modules/satoshi-clearing; keep Satoshi FX installed. Activate both modules in the desired world.
+1. Foundry Setup → Add-on Modules → Install Module: https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-clearing/module.json. Install the required Satoshi FX dependency when prompted; its manifest is https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/module.json. Activate both modules in the desired world.
 2. Open the tree button in the Tokens scene controls (GM only), or run `game.modules.get("satoshi-clearing").api.open()`.
-3. Extract the privately delivered SATOSHI_CLEARING_ASSETS.zip. Click «Загрузить комплект» and select all 40 media files in the extracted folder (not the JSON provenance file). Upload uses Foundry's native FilePicker, skips existing names and writes only satoshi-assets/clearing. Directory must exist in Data.
+3. Extract the privately delivered SATOSHI_CLEARING_ASSETS.zip. Click «Загрузить комплект» and select all 40 media files in the extracted folder (not the JSON provenance file). Upload uses Foundry's native FilePicker, skips existing names and writes only satoshi-assets/clearing. The directory is created automatically when the GM checks assets. Media stays outside the module folder on updates.
 4. Click «Проверить файлы»; 40/40 required on first scene creation. Click «Создать / открыть». The module creates a single separate gridless scene at exactly 2544 × 1904 and views it without activating it. «Активировать для игроков» explicitly activates it.
 
 ## Controls
@@ -29,4 +29,4 @@ await clearing.preset("night");
 await clearing.trigger("owl");
 ```
 
-Runtime, browser rendering, multiplayer synchronization, upload behavior and sound balance require in-world acceptance testing. The initial source was parsed by the JavaScript runtime and installed without activation. 
+Runtime, browser rendering, multiplayer synchronization, upload behavior and sound balance require in-world acceptance testing. Version 0.1.1 adds install URLs and automatic creation of the private asset directory. In-world acceptance testing remains necessary. 
