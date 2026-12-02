@@ -1,0 +1,41 @@
+/* Satoshi workshop: compact dark-fantasy director, scoped to own window. */
+.satoshi-director{--sd-bg:#101713;--sd-surface:#18231c;--sd-line:#455747;--sd-text:#dce7d2;--sd-muted:#9ba99a;--sd-bronze:#b69b6b;--sd-active:#8ac49b;max-width:96vw;max-height:92vh;border:1px solid #626c60;border-radius:8px;box-shadow:0 12px 38px #000b}
+.satoshi-director .window-header{background:linear-gradient(#353d35,#222a25);color:#e4e6d8;border-bottom:1px solid #677363}
+.satoshi-director .window-content{padding:7px;background:linear-gradient(#343c35,#222823);color:var(--sd-text);overflow:hidden}
+.satoshi-director .sd-root{display:flex;flex-direction:column;height:100%;min-height:0;background:var(--sd-bg);border:1px solid var(--sd-line);border-radius:4px;overflow:hidden;font-size:13px;font-family:inherit}
+.satoshi-director .sd-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 18px;border-bottom:1px dashed #455747;background:linear-gradient(115deg,#203128,#111c15)}
+.satoshi-director .sd-kicker{font-size:10px;letter-spacing:2px;color:var(--sd-bronze)}
+.satoshi-director .sd-title{font-size:20px;font-weight:650;letter-spacing:2px;color:#e5e9d8;margin:5px 0 0;border:none;text-shadow:0 0 12px #9aca9b40}
+.satoshi-director .sd-select{display:flex;gap:10px;align-items:center;font-size:11px;letter-spacing:1px;color:var(--sd-muted)}
+.satoshi-director select{max-width:100%;height:30px;background:#0d1811;color:var(--sd-text);border:1px solid var(--sd-line);border-radius:3px;padding:0 8px;font-size:13px}
+.satoshi-director .sd-tabs{display:flex;gap:4px;padding:8px 16px 0;flex-wrap:wrap;border-bottom:1px solid var(--sd-line);background:#121c16}
+.satoshi-director .sd-tab{flex:0 1 152px;min-height:32px;border:1px solid var(--sd-line);border-bottom:0;border-radius:4px 4px 0 0;background:transparent;color:#9eb8a1;font:600 11px/1.3 inherit;letter-spacing:1px;text-shadow:none;box-shadow:none}
+.satoshi-director .sd-tab.is-active{background:#263c2d;color:#e3f2d8;border-color:#78987a}
+.satoshi-director .sd-content{flex:1;min-height:0;overflow:auto;scrollbar-color:#556b57 #131d17;padding:14px 16px}
+.satoshi-director .sd-foot{padding:7px 16px;font-size:11px;color:var(--sd-muted);border-top:1px solid var(--sd-line);background:#131e17}
+.satoshi-director .sd-hint,.satoshi-director .sc-status{font-size:12px;color:var(--sd-muted);line-height:1.45;margin:5px 0;overflow-wrap:anywhere}
+.satoshi-director .sc-head{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #4d6450;padding:12px 14px;margin-bottom:12px;background:linear-gradient(110deg,#22362a,#18241c);border-radius:4px}
+.satoshi-director .sc-head h2{color:#e9ebd9;font-size:19px;margin:0 0 5px;border:none;text-shadow:none}
+.satoshi-director .sc-section{background:var(--sd-surface);border:1px solid var(--sd-line);border-radius:4px;padding:12px 14px;margin-bottom:10px}
+.satoshi-director .sc-section h3{margin:0 0 10px;color:var(--sd-bronze);font-size:12px;font-weight:650;letter-spacing:1.2px;text-transform:uppercase;border:0;text-shadow:none}
+.satoshi-director .sc-row,.satoshi-director .sc-grid{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
+.satoshi-director .sc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;width:auto;line-height:1.2;padding:6px 12px;border:1px solid #526653;border-radius:3px;background:#202e24;color:#cddcc9;font:inherit;font-size:12px;white-space:normal;box-shadow:none;text-shadow:none;text-align:center;cursor:pointer}
+.satoshi-director .sc-btn:hover{border-color:#9bbf97;background:#324b37;color:#f1f3e7}
+.satoshi-director .sc-btn.is-active{background:#2c4c35;border-color:#88bc8f;color:#e2f4d9;box-shadow:inset 0 0 12px #86c28c12}
+.satoshi-director .sc-btn.sc-primary{background:#3a5036;border-color:#9bb67d;color:#f0f3db}
+.satoshi-director .sc-btn.sc-danger{background:#432925;border-color:#865f54;color:#f5d6c6}
+.satoshi-director .sc-btn:disabled{opacity:.42;cursor:not-allowed}
+.satoshi-director .sc-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.satoshi-director .sc-layout .sc-section{margin:0}
+.satoshi-director .sc-slider{display:grid;grid-template-columns:105px minmax(0,1fr) 40px;gap:9px;align-items:center;margin:8px 0;color:var(--sd-text);font-size:12px}
+.satoshi-director .sc-slider input{width:100%;min-width:0;accent-color:#91b996}
+.satoshi-director .sc-slider output{text-align:right;font-variant-numeric:tabular-nums;color:#c0d0b9}
+.satoshi-director .sc-sound{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin:4px 0}
+.satoshi-director .sc-sound .sc-btn{justify-content:flex-start}
+.satoshi-director .sc-sound .sc-slider{grid-template-columns:minmax(0,1fr) 36px;margin:0}
+.satoshi-director .sc-sound .sc-slider>span:empty{display:none}
+.satoshi-director .sc-sound .sc-remove{width:27px;padding:3px}
+.satoshi-director details{font-size:12px;color:var(--sd-muted);overflow-wrap:anywhere}
+.satoshi-director .sc-live{color:#a6e2ad;font-size:11px;letter-spacing:1px}
+.satoshi-director .sc-warn{color:#dfbd82}
+@media(max-width:800px){.satoshi-director .sc-layout{grid-template-columns:1fr}.satoshi-director .sd-head{flex-wrap:wrap}.satoshi-director .sc-head{flex-wrap:wrap}.satoshi-director .sd-tab{flex:1 1 100px}}

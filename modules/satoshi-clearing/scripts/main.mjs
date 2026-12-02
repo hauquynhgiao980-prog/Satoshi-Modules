@@ -1,4 +1,5 @@
-// Satoshi Clearing 0.1.1 alpha. Foundry VTT 13 / PIXI 7. Independent scene module.
+// Satoshi Clearing 0.2.0. Map provider for the shared GM director.
+import { registerProvider, openDirector, refreshDirector } from "../../satoshi-fx/scripts/director.mjs";
 (function clearingModule(){
   "use strict";
   const MOD="satoshi-clearing", FX="satoshi-fx", DIR="satoshi-assets/clearing", W=2544,H=1904;
@@ -41,12 +42,15 @@
     storm:{label:"Гроза",wind:.85,fog:.35,rain:.9,fx:{...defaultFx,"day-dust":false,"night-fireflies":false,"ground-mist":true,rain:true,clouds:true},loops:["rain","wind"],autoNature:false,autoThunder:true},
     dread:{label:"Тревога",mood:"night",wind:.08,fog:.68,rain:0,fx:{...defaultFx,"day-dust":false,"night-fireflies":false,"woodland-moth":false,"ground-mist":true,moonlight:true},loops:[],autoNature:false,autoThunder:false}
   };
-  let fxPreset=null,panel=null,busy=false,assetInfo=null,runtime=null;
+  let fxPreset=null,busy=false,assetInfo=null,runtime=null,selectedSceneId=null;
   const lastEvents=new Map();
   let nextNature=0,nextThunder=0;
   function notify(e){console.error(MOD,e);ui.notifications.error("Поляна: "+(e?.message??e));}
   function requireGM(){if(!game.user?.isGM)throw Error("Только мастер");}
-  function requireScene(){requireGM();const s=currentScene();if(!managed(s))throw Error("Откройте сцену «Поляна трёх троп»");if(s.width!==W||s.height!==H)throw Error("Размер сцены должен быть 2544 × 1904");return s;}
+  function availableScenes(){return game.scenes.filter(managed).sort((a,b)=>a.name.localeCompare(b.name,"ru"));}
+  function selectedScene(){const scenes=availableScenes();return scenes.find(s=>s.id===selectedSceneId)??scenes.find(s=>s.id===currentScene()?.id)??scenes[0]??null;}
+  function initialized(s){return managed(s)&&s.getFlag(MOD,"initialized")!==false;}
+  function requireScene(s=currentScene(),allowUninitialized=false){requireGM();if(!managed(s))throw Error("Сначала импортируйте сцену «Поляна трёх троп»");if(s.width!==W||s.height!==H)throw Error("Размер сцены должен быть 2544 × 1904");if(!allowUninitialized&&!initialized(s))throw Error("Подключите комплект медиа во вкладке «Комплект»");return s;}
   function fp(){return foundry.applications.apps.FilePicker;}
   async function ensureAssetDirectory(){
     const picker=fp();
@@ -75,7 +79,7 @@
     let info=await checkAssets(),n=0;
     for(const f of files){
       if(!knownFiles.includes(f.name)||info.names.has(f.name))continue;
-      if(panel?.rendered){const status=panel.element.querySelector("[data-upload-status]");if(status)status.textContent="Загрузка: "+f.name;}
+      {const status=document.querySelector("#satoshi-director-panel [data-upload-status]");if(status)status.textContent="Загрузка: "+f.name;}
       const result=await fp().upload("data",DIR,f,{}, {notify:false});
       if(!result||result.error||result.status==="error")throw Error("Не удалось загрузить "+f.name);
       info.names.add(f.name);n++;
@@ -122,7 +126,7 @@
     const prev=stateFor(scene),state=stateFor(scene,raw,customSounds??undefined);
     if(state.fox!==prev.fox)state.foxSince=now();
     const config=await fxConfig(state);
-    const changes={["flags."+MOD+".state"]:state,["flags."+FX+".config"]:config};
+    const changes={["flags."+MOD+".state"]:state,["flags."+MOD+".initialized"]:true,["flags."+FX+".config"]:config};
     const bg=DIR+"/"+state.mood+"_"+state.camp+".png";
     if(scene.background.src!==bg)changes["background.src"]=bg;
     if(event)changes["flags."+MOD+".event"]=event;
@@ -132,30 +136,36 @@
     return state;
   }
   function eventData(kind,key=null,delay=0){return {id:foundry.utils.randomID(),kind,key,delay,at:now()};}
-  async function trigger(key,kind="sound",delay=0){
-    const scene=requireScene();
+  async function trigger(key,kind="sound",delay=0,scene=requireScene()){
+    requireScene(scene);
     if(key!==null&&!sounds(scene).some(d=>d.id===key&&d.group!=="loop"))throw Error("Неизвестный звук");
     await scene.setFlag(MOD,"event",eventData(kind,key,delay));
   }
-  async function preset(name){
+  async function preset(name,scene=requireScene()){
     const p=presets[name];if(!p)throw Error("Неизвестный пресет");
-    const scene=requireScene(),s=stateFor(scene);
+    requireScene(scene);const s=stateFor(scene);
     s.mood=p.mood??s.mood;s.wind=p.wind;s.fog=p.fog;s.rain=p.rain;s.fx={...p.fx};s.autoNature=p.autoNature;s.autoThunder=p.autoThunder;
     for(const d of sounds(scene).filter(d=>d.group==="loop"))s.audio[d.id].on=p.loops.includes(d.id)||(d.id==="campfire"&&s.camp==="lit"&&name!=="dread");
     if(name==="storm"||name==="rain"){s.fox=false;s.fx.smoke=false;}
-    return commit(s);
+    return commit(s,{scene});
+  }
+  function openAdventure(){
+    requireGM();const pack=game.packs.get(MOD+".adventures");
+    if(!pack)throw Error("Компендиум приключения не найден. Проверьте обновление модуля.");
+    return pack.render(true);
+  }
+  async function initializeScene(scene=selectedScene()){
+    requireScene(scene,true);
+    const info=await checkAssets();
+    if(info.missing.length)throw Error("Не хватает "+info.missing.length+" из "+info.total+" медиафайлов");
+    await commit(stateFor(scene),{scene});
+    await scene.view();
+    return scene;
   }
   async function createOrOpen(){
-    requireGM();
-    const existing=game.scenes.find(managed);
-    if(existing){await existing.view();return existing;}
-    const info=await checkAssets();
-    if(info.missing.length)throw Error("Сначала загрузите комплект: отсутствует "+info.missing.length+" файлов");
-    const s=stateFor(null),config=await fxConfig(s);
-    const scene=await Scene.create({name:"Поляна трёх троп",width:W,height:H,padding:0,background:{src:DIR+"/day_empty.png"},grid:{type:0,size:100,distance:5,units:"ft"},tokenVision:false,flags:{[MOD]:{managed:true,state:s,customSounds:[]},[FX]:{config}}});
-    await scene.view();
-    await syncAmbient(scene,s);
-    return scene;
+    requireGM();const scene=selectedScene();
+    if(!scene){openAdventure();return null;}
+    await scene.view();return scene;
   }
   // Video textures use the exact source crop positions. The gradient is a mask, not a rescaled map.
   class VideoSlot{
@@ -268,48 +278,52 @@
   function teardown(){runtime?.destroy();runtime=null;}
   function sync(){
     const scene=currentScene();
-    if(!managed(scene)||scene.width!==W||scene.height!==H||!canvas.primary){teardown();return;}
+    if(!initialized(scene)||scene.width!==W||scene.height!==H||!canvas.primary){teardown();return;}
     try{if(runtime?.id!==scene.id){teardown();runtime=new Runtime(scene);}else runtime.update(scene);}catch(error){teardown();console.error(MOD,error);}
   }
-  async function addCustom(path,group){
-    const scene=requireScene();if(!safePath(path))throw Error("Выберите локальный аудиофайл");
+  async function addCustom(path,group,scene=requireScene()){
+    requireScene(scene);if(!safePath(path))throw Error("Выберите локальный аудиофайл");
     const custom=sounds(scene).filter(d=>d.id.startsWith("custom_"));if(custom.length>=40)throw Error("Максимум 40 дополнительных звуков");
     const id="custom_"+foundry.utils.randomID();const label=decodeURIComponent(path.split("/").pop()).replace(/\.[^.]+$/,"");
     custom.push({id,label,path,group,volume:.4});
     await commit(stateFor(scene),{scene,customSounds:custom});
   }
-  async function removeCustom(id){
-    const scene=requireScene(),custom=sounds(scene).filter(d=>d.id.startsWith("custom_")&&d.id!==id);
+  async function removeCustom(id,scene=requireScene()){
+    requireScene(scene);const custom=sounds(scene).filter(d=>d.id.startsWith("custom_")&&d.id!==id);
     await commit(stateFor(scene),{scene,customSounds:custom});
   }
-  const refresh=()=>{if(panel?.rendered)panel.render({force:true}).catch(e=>console.warn(MOD,e));};
+  const refresh=refreshDirector;
   async function run(fn){
     if(busy)return;busy=true;
     try{await fn();}catch(e){notify(e);}finally{busy=false;refresh();}
   }
-  function pickSound(group){
-    requireScene();
-    const picker=new (fp())({type:"audio",callback:path=>run(()=>addCustom(path,group))});picker.render({force:true});
+  function pickSound(group,scene=selectedScene()){
+    requireScene(scene);
+    const picker=new (fp())({type:"audio",callback:path=>run(()=>addCustom(path,group,scene))});picker.render({force:true});
   }
-  async function action(a,key){
+  async function action(a,key,scene=selectedScene()){
     if(a==="check")return checkAssets();
+    if(a==="import")return openAdventure();
     if(a==="create")return createOrOpen();
-    const scene=requireScene(),s=stateFor(scene);
+    if(a==="initialize")return initializeScene(scene);
+    if(a==="view"){requireScene(scene,true);return scene.view();}
+    if(a==="setup"){openDirector(MOD,"setup");return;}
+    requireScene(scene);const s=stateFor(scene),save=(event=null)=>commit(s,{scene,event});
     if(a==="activate"){await scene.activate();return;}
-    if(a==="preset")return preset(key);
-    if(a==="mood"){s.mood=key;return commit(s);}
-    if(a==="camp"){s.camp=key;if(key!=="lit")s.fireVideo=false;return commit(s);}
-    if(a==="fire-video"){s.fireVideo=!s.fireVideo;if(s.fireVideo)s.camp="lit";return commit(s);}
-    if(a==="fox"){s.fox=!s.fox;return commit(s);}
-    if(a==="fx"){s.fx[key]=!s.fx[key];return commit(s);}
-    if(a==="loop"){s.audio[key].on=!s.audio[key].on;return commit(s);}
-    if(a==="play")return trigger(key);
-    if(a==="flash")return trigger(null,"lightning");
-    if(a==="thunder")return trigger("thunder_roll","lightning",1200);
-    if(a==="auto"){s[key]=!s[key];return commit(s);}
-    if(a==="remove")return removeCustom(key);
-    if(a==="silence"){for(const d of sounds(scene))s.audio[d.id].on=false;s.autoNature=false;s.autoThunder=false;return commit(s,{event:eventData("stop")});}
-    if(a==="repair")return commit(s);
+    if(a==="preset")return preset(key,scene);
+    if(a==="mood"){return preset(key,scene);}
+    if(a==="camp"){s.camp=key;s.fireVideo=key==="lit";s.audio.campfire.on=key==="lit";return save();}
+    if(a==="fire-video"){s.fireVideo=!s.fireVideo;if(s.fireVideo){s.camp="lit";s.audio.campfire.on=true;}return save();}
+    if(a==="fox"){s.fox=!s.fox;return save();}
+    if(a==="fx"){s.fx[key]=!s.fx[key];return save();}
+    if(a==="loop"){s.audio[key].on=!s.audio[key].on;return save();}
+    if(a==="play")return trigger(key,"sound",0,scene);
+    if(a==="flash")return trigger(null,"lightning",0,scene);
+    if(a==="thunder")return trigger("thunder_roll","lightning",1200,scene);
+    if(a==="auto"){s[key]=!s[key];return save();}
+    if(a==="remove")return removeCustom(key,scene);
+    if(a==="silence"){for(const d of sounds(scene))s.audio[d.id].on=false;s.autoNature=false;s.autoThunder=false;return save(eventData("stop"));}
+    if(a==="repair")return save();
   }
   function btn(label,a,key="",active=false,extra=""){
     return '<button type="button" class="sc-btn '+(active?"is-active ":"")+extra+'" data-sc-action="'+esc(a)+'" data-key="'+esc(key)+'" aria-pressed="'+(active?"true":"false")+'">'+esc(label)+'</button>';
@@ -322,54 +336,62 @@
     const loop=d.group==="loop",a=s.audio[d.id]??{on:false,volume:d.volume};
     return '<div class="sc-sound">'+btn((loop?(a.on?"● ":"○ "):"▶ ")+d.label,loop?"loop":"play",d.id,loop&&a.on)+slider("","volume",d.id,Math.round(a.volume*100))+(d.id.startsWith("custom_")?btn("×","remove",d.id,false,"sc-remove"):"")+'</div>';
   }
-  class Panel extends foundry.applications.api.ApplicationV2{
-    static DEFAULT_OPTIONS={id:"satoshi-clearing-panel",classes:["satoshi-clearing"],window:{title:"Satoshi · Поляна трёх троп",icon:"fa-solid fa-tree",resizable:true},position:{width:520,height:790},tag:"div"};
-    async _renderHTML(){
-      const el=document.createElement("div");el.className="sc-body";
-      const scene=currentScene(),isManaged=managed(scene),s=stateFor(scene);
-      let html='<div class="sc-head"><div class="sc-kicker">SATOSHI WORKSHOP / 0.1.1 ALPHA</div><h2>Поляна трёх троп</h2><p>2544 × 1904 · Пульт мастера</p></div>';
-      html+=section("Комплект и сцена",'<div class="sc-row">'+btn("Загрузить комплект","upload")+btn("Проверить файлы","check")+btn("Создать / открыть","create")+'</div><input type="file" multiple accept=".png,.mp4,.ogg,.mp3" data-sc-files hidden><p class="sc-status" data-upload-status>'+esc(assetInfo?"Файлы: "+assetInfo.count+"/"+assetInfo.total+(assetInfo.missing.length?" · не хватает "+assetInfo.missing.length:" · комплект полный"):"Проверка комплекта не запускалась")+'</p>'+(assetInfo?.missing.length?'<details><summary>Отсутствующие файлы</summary><p>'+esc(assetInfo.missing.join(", "))+'</p></details>':"")+(isManaged?'<div class="sc-row">'+btn("Активировать для игроков","activate")+btn("Восстановить эффекты / звук","repair")+'</div>':'<p class="sc-status">Откройте или создайте управляемую сцену. Другие сцены не изменяются.</p>'));
-      if(isManaged){
-        html+=section("Состояния",'<div class="sc-grid">'+Object.entries(presets).map(([k,p])=>btn(p.label,"preset",k)).join("")+'</div><div class="sc-row">'+btn("☀ День","mood","day",s.mood==="day")+btn("☾ Ночь","mood","night",s.mood==="night")+'</div><div class="sc-grid">'+[["empty","Пустая"],["unlit","Лагерь без огня"],["lit","Горящий костёр"]].map(([k,l])=>btn(l,"camp",k,s.camp===k)).join("")+'</div>');
-        html+=section("Видео",'<div class="sc-row">'+btn(s.fireVideo?"● Огонь: анимация":"○ Огонь: анимация","fire-video","",s.fireVideo)+btn(s.fox?"Лиса: уходит":"Лиса: появляется","fox","",s.fox)+'</div><p class="sc-status">Лиса: вход → idle → выход. Выход после конца текущего цикла.</p>');
-        html+=section("Эффекты",'<div class="sc-grid">'+effects.map(([id,label])=>btn((s.fx[id]?"● ":"○ ")+label,"fx",id,s.fx[id])).join("")+'</div>'+slider("Ветер","state","wind",Math.round(s.wind*100))+slider("Направление","state","direction",Math.round(s.direction),0,360)+slider("Туман","state","fog",Math.round(s.fog*100))+slider("Дождь","state","rain",Math.round(s.rain*100))+'<div class="sc-row">'+btn("Молния","flash")+btn("Молния + гром","thunder")+btn("Автогроза","auto","autoThunder",s.autoThunder)+'</div>');
-        const defs=sounds(scene);
-        html+=section("Звуковой микшер",'<div class="sc-row">'+btn("Тишина","silence","",false,"sc-danger")+btn("Случайные звуки","auto","autoNature",s.autoNature)+btn("+ Фоновый","add-loop")+btn("+ Событие","add-event")+'</div>'+defs.filter(d=>d.group==="loop").map(d=>soundRow(d,s)).join(""));
-        for(const [group,title] of [["nature","Лесные события"],["weather","Погода"],["story","Сюжетные звуки"],["custom","Дополнительные звуки"]]){
-          const rows=defs.filter(d=>d.group===group);if(rows.length)html+=section(title,rows.map(d=>soundRow(d,s)).join(""));
-        }
-        html+='<p class="sc-status">Фон — штатные Ambient Sounds Foundry. Одноразовые звуки синхронизируются по сцене.</p>';
-      }
-      el.innerHTML=html;return el;
+  function renderProvider(tab){
+    const el=document.createElement("div");el.className="sc-body";
+    const list=availableScenes(),scene=selectedScene(),ready=initialized(scene),s=stateFor(scene);
+    const row=h=>'<div class="sc-row">'+h+'</div>',grid=h=>'<div class="sc-grid">'+h+'</div>',cols=h=>'<div class="sc-layout">'+h+'</div>';
+    let html='<div class="sc-head"><div><h2>Поляна трёх троп</h2><p class="sc-status">2544 × 1904 · '+(scene?esc(scene.name)+(scene.active?' · <span class="sc-live">У ИГРОКОВ</span>':'')+(currentScene()?.id===scene.id?' · ВЫ ЗДЕСЬ':''):'Не импортирована')+'</p></div><div class="sc-row">';
+    if(list.length>1)html+='<select data-sc-scene aria-label="Выбрать сцену">'+list.map(d=>'<option value="'+esc(d.id)+'" '+(d.id===scene.id?'selected':'')+'>'+esc(d.name)+'</option>').join("")+'</select>';
+    html+=scene?btn("СМОТРЕТЬ","view")+(ready?btn("ВСЕМ","activate","",scene.active,"sc-primary"):btn("ПОДКЛЮЧИТЬ МЕДИА","setup","","","sc-primary")):btn("ОТКРЫТЬ КОМПЕНДИУМ","import","","","sc-primary");
+    html+='</div></div>';
+    if(tab==="setup"){
+      html+=section("Установка комплекта",row(btn("Открыть приключение","import")+btn("Загрузить комплект","upload")+btn("Проверить файлы","check")+(scene?btn(ready?"Проверить и восстановить":"Подключить медиа к сцене","initialize","","","sc-primary"):""))+'<input type="file" multiple accept=".png,.mp4,.ogg,.mp3" data-sc-files hidden><p class="sc-status" data-upload-status>'+esc(assetInfo?"Файлы: "+assetInfo.count+"/"+assetInfo.total+(assetInfo.missing.length?" · не хватает "+assetInfo.missing.length:" · комплект полный"):"Проверка комплекта не запускалась")+'</p>'+(assetInfo?.missing.length?'<details><summary>Отсутствующие файлы</summary><p>'+esc(assetInfo.missing.join(", "))+'</p></details>':"")+'<p class="sc-status">1. Импортируйте приключение из компендиума. 2. Загрузите распакованные медиа. 3. Подключите медиа к выбранной сцене. Исходные файлы хранятся вне каталога модуля.</p>');
+    }else if(!ready){
+      html+=section("Начало работы",'<p class="sc-status sc-warn">'+(scene?'Сцена импортирована. Пока используется техническая заглушка без медиа.':'В мире нет импортированной поляны.')+'</p>'+row(btn(scene?"Перейти к комплекту":"Импортировать приключение",scene?"setup":"import","","","sc-primary")));
+    }else if(tab==="maps"){
+      html+=section("Состояния сцены",row(Object.entries(presets).map(([k,p])=>btn(p.label,"preset",k,false)).join(""))+'<p class="sc-status">Пресет изменяет атмосферу, сохраняя наполнение карты.</p>');
+      html+=cols(section("Время суток",row(btn("День","mood","day",s.mood==="day")+btn("Ночь","mood","night",s.mood==="night")))+section("Наполнение карты",row([["empty","Пустая поляна"],["unlit","Лагерь без огня"],["lit","Горящий костёр"]].map(([k,l])=>btn(l,"camp",k,s.camp===k)).join(""))));
+      html+='<p class="sc-status">Горящий костёр включает видео и звук. День/ночь переключают фон и атмосферу. Изменения сохраняются в выбранной сцене.</p>';
+    }else if(tab==="effects"){
+      html+=cols(section("Визуальные эффекты",grid(effects.map(([id,label])=>btn((s.fx[id]?"● ":"○ ")+label,"fx",id,s.fx[id])).join("")))+section("Параметры погоды",slider("Ветер","state","wind",Math.round(s.wind*100))+slider("Направление","state","direction",Math.round(s.direction),0,360)+slider("Туман","state","fog",Math.round(s.fog*100))+slider("Дождь","state","rain",Math.round(s.rain*100))+row(btn("Молния","flash")+btn("Молния + гром","thunder")+btn("Автогроза","auto","autoThunder",s.autoThunder))));
+      html+='<p class="sc-status">Отмеченные эффекты включены в состоянии сцены; некоторые проявляются только ночью или при горящем костре.</p>';
+    }else if(tab==="sounds"){
+      const defs=sounds(scene);
+      html+=section("Управление звуком",row(btn("ТИШИНА","silence","",false,"sc-danger")+btn("Случайные звуки","auto","autoNature",s.autoNature)+btn("+ Фоновый","add-loop")+btn("+ Событие","add-event")));
+      html+=cols(section("Фоновый микшер",defs.filter(d=>d.group==="loop").map(d=>soundRow(d,s)).join(""))+section("Лесные события",defs.filter(d=>d.group==="nature").map(d=>soundRow(d,s)).join(""))+section("Погода",defs.filter(d=>d.group==="weather").map(d=>soundRow(d,s)).join(""))+section("Сюжетные звуки",defs.filter(d=>d.group==="story").map(d=>soundRow(d,s)).join("")));
+      const custom=defs.filter(d=>d.group==="custom");if(custom.length)html+=section("Дополнительные звуки",custom.map(d=>soundRow(d,s)).join(""));
+      html+='<p class="sc-status">Фон — штатные Ambient Sounds Foundry. Одноразовые звуки синхронизируются по сцене.</p>';
+    }else if(tab==="events"){
+      html+=cols(section("Костёр и живая природа",row(btn(s.fireVideo?"● Анимация огня":"○ Анимация огня","fire-video","",s.fireVideo)+btn(s.fox?"Лиса · увести":"Лиса · показать","fox","",s.fox))+'<p class="sc-status">Лиса: вход → ожидание → уход в конце цикла.</p>')+section("Сюжетные звуки",grid(sounds(scene).filter(d=>d.group==="story").map(d=>btn("▶ "+d.label,"play",d.id)).join(""))+'<p class="sc-status">Скелеты, цветок и визуал плачущей девы будут добавлены после подготовки материалов.</p>'));
     }
-    _replaceHTML(result,content){content.replaceChildren(result);}
-    _onRender(context,options){
-      super._onRender(context,options);
-      const root=this.element.querySelector(".sc-body");if(!root)return;
-      root.addEventListener("click",event=>{
-        const b=event.target.closest("[data-sc-action]");if(!b||busy)return;
-        const a=b.dataset.scAction,k=b.dataset.key;
-        if(a==="upload"){root.querySelector("[data-sc-files]").click();return;}
-        if(a==="add-loop"||a==="add-event"){try{pickSound(a==="add-loop"?"loop":"custom");}catch(e){notify(e);}return;}
-        run(()=>action(a,k));
-      });
-      root.addEventListener("input",event=>{const el=event.target;if(el.matches("[data-sc-range]"))el.parentElement.querySelector("output").textContent=el.value+(el.max==="360"?"°":"%");});
-      root.addEventListener("change",event=>{
-        const el=event.target;
-        if(el.matches("[data-sc-files]")){const fs=[...el.files];if(fs.length)run(()=>uploadPack(fs));return;}
-        if(!el.matches("[data-sc-range]"))return;
-        run(async()=>{const scene=requireScene(),s=stateFor(scene),k=el.dataset.key;const v=Number(el.value);
-          if(el.dataset.scRange==="volume"&&s.audio[k])s.audio[k].volume=clamp(v/100);
-          else if(el.dataset.scRange==="state"&&["wind","direction","fog","rain"].includes(k))s[k]=k==="direction"?v:clamp(v/100);
-          await commit(s);
-        });
-      });
-    }
+    el.innerHTML=html;return el;
   }
-  function open(){requireGM();panel??=new Panel();panel.render({force:true});if(!assetInfo&&!busy)run(checkAssets);return panel;}
+  function bindProvider(root){
+    root.addEventListener("click",event=>{
+      const b=event.target.closest("[data-sc-action]");if(!b||busy)return;
+      const a=b.dataset.scAction,k=b.dataset.key,scene=selectedScene();
+      if(a==="upload"){root.querySelector("[data-sc-files]").click();return;}
+      if(a==="add-loop"||a==="add-event"){try{pickSound(a==="add-loop"?"loop":"custom",scene);}catch(e){notify(e);}return;}
+      run(()=>action(a,k,scene));
+    });
+    root.addEventListener("input",event=>{const el=event.target;if(el.matches("[data-sc-range]"))el.parentElement.querySelector("output").textContent=el.value+(el.max==="360"?"°":"%");});
+    root.addEventListener("change",event=>{
+      const el=event.target;
+      if(el.matches("[data-sc-scene]")){selectedSceneId=el.value;refresh();return;}
+      if(el.matches("[data-sc-files]")){const fs=[...el.files];if(fs.length)run(()=>uploadPack(fs));return;}
+      if(!el.matches("[data-sc-range]"))return;
+      const target=selectedScene();
+      run(async()=>{const scene=requireScene(target),s=stateFor(scene),k=el.dataset.key;const v=Number(el.value);
+        if(el.dataset.scRange==="volume"&&s.audio[k])s.audio[k].volume=clamp(v/100);
+        else if(el.dataset.scRange==="state"&&["wind","direction","fog","rain"].includes(k))s[k]=k==="direction"?v:clamp(v/100);
+        await commit(s,{scene});
+      });
+    });
+  }
+  function open(){return openDirector(MOD);}
   function automatic(){
     if(!game.user?.isGM||game.users.activeGM?.id!==game.user.id||busy)return;
-    const scene=currentScene();if(!managed(scene)||!scene.active)return;
+    const scene=currentScene();if(!initialized(scene)||!scene.active)return;
     const s=stateFor(scene),t=now();
     if(!s.autoThunder)nextThunder=0;
     else if(!nextThunder)nextThunder=t+25000+Math.random()*45000;
@@ -379,14 +401,10 @@
     else if(t>=nextNature){nextNature=t+45000+Math.random()*105000;const list=s.mood==="night"?["wolf","owl","twig","rustle"]:["raven","wings","twig","rustle"];trigger(list[Math.floor(Math.random()*list.length)]).catch(e=>console.warn(MOD,e));}
   }
   Hooks.once("init",()=>{
-    game.modules.get(MOD).api={version:"0.1.1",open,createOrOpen,checkAssets,preset,trigger,status:()=>({scene:currentScene()?.name,managed:managed(currentScene()),state:managed(currentScene())?stateFor(currentScene()):null,runtime:!!runtime,assets:assetInfo&&{count:assetInfo.count,total:assetInfo.total,missing:assetInfo.missing}})};
-  });
-  Hooks.on("getSceneControlButtons",controls=>{
-    if(!game.user?.isGM||!controls.tokens?.tools)return;
-    controls.tokens.tools.satoshiClearing={name:"satoshiClearing",title:"Satoshi · Поляна трёх троп",icon:"fa-solid fa-tree",order:Object.keys(controls.tokens.tools).length,button:true,visible:true,onChange:()=>open()};
+    game.modules.get(MOD).api={version:"0.2.0",open,createOrOpen,checkAssets,initializeScene,preset,trigger,status:()=>({scene:currentScene()?.name,managed:managed(currentScene()),state:managed(currentScene())?stateFor(currentScene()):null,runtime:!!runtime,assets:assetInfo&&{count:assetInfo.count,total:assetInfo.total,missing:assetInfo.missing}})};
   });
   Hooks.on("canvasReady",()=>{nextNature=nextThunder=0;sync();refresh();});
   Hooks.on("canvasTearDown",()=>{teardown();nextNature=nextThunder=0;});
   Hooks.on("updateScene",(scene,changes)=>{if(scene.id===currentScene()?.id){if(changes.flags?.[MOD]!==undefined||changes.background!==undefined){sync();if(!busy)refresh();}}});
-  Hooks.once("ready",()=>{if(currentScene())sync();if(game.user.isGM)setInterval(automatic,4000);});
+  Hooks.once("ready",()=>{registerProvider({id:MOD,title:"Поляна трёх троп",matches:managed,render:renderProvider,bind:bindProvider});if(currentScene())sync();if(game.user.isGM)setInterval(automatic,4000);});
 })();

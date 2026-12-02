@@ -1,0 +1,67 @@
+{
+  "_id": "SatClearAdv00001",
+  "_key": "!adventures!SatClearAdv00001",
+  "name": "Поляна трёх троп",
+  "img": "modules/satoshi-clearing/assets/placeholder.svg",
+  "caption": "Мастерская Сатоши · 2544 × 1904",
+  "description": "<p>Импортируйте сцену. Откройте общий пульт клавишей F7, перейдите во вкладку «Комплект», загрузите локальные медиа и подключите их к сцене. В архиве модуля нет частных изображений, видео и звуков.</p>",
+  "scenes": [
+    {
+      "_id": "SatClearScene001",
+      "name": "Поляна трёх троп",
+      "width": 2544,
+      "height": 1904,
+      "padding": 0,
+      "background": {
+        "src": "modules/satoshi-clearing/assets/placeholder.svg",
+        "offsetX": 0,
+        "offsetY": 0,
+        "scaleX": 1,
+        "scaleY": 1
+      },
+      "grid": {
+        "type": 0,
+        "size": 100,
+        "distance": 5,
+        "units": "ft"
+      },
+      "tokenVision": false,
+      "navigation": true,
+      "active": false,
+      "flags": {
+        "satoshi-clearing": {
+          "managed": true,
+          "initialized": false,
+          "state": {
+            "mood": "day",
+            "camp": "empty"
+          },
+          "customSounds": []
+        }
+      },
+      "drawings": [],
+      "tokens": [],
+      "lights": [],
+      "notes": [],
+      "regions": [],
+      "sounds": [],
+      "templates": [],
+      "tiles": [],
+      "walls": [],
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "actors": [],
+  "items": [],
+  "journal": [],
+  "tables": [],
+  "playlists": [],
+  "macros": [],
+  "cards": [],
+  "combats": [],
+  "folders": [],
+  "flags": {},
+  "folder": null,
+  "sort": 0
+}

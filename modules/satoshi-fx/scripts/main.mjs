@@ -1,4 +1,4 @@
-// Satoshi FX 0.1.0 - independent runtime for Foundry 13 / PIXI 7
+// Satoshi FX 0.2.0 - independent runtime for Foundry 13 / PIXI 7
 function validatePreset(p) {
   const err = [];
   const finite = (n,min,max) => typeof n==="number"&&Number.isFinite(n)&&n>=min&&n<=max;
