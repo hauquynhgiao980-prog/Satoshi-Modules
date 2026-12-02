@@ -29,12 +29,15 @@ rollback() {
 }
 # Test the actual MCP library in the service's virtualenv without reading secrets.
 if ! runuser -u "$RUN_USER" -- "$PY" - "$APP" <<'PYTEST'
-import asyncio, json, pathlib, sys, tempfile
+import asyncio, os, pathlib, sys, tempfile
+# The invoking SSH session can be in /root, unreadable to the service user.
+# FastMCP/Pydantic probes .env in cwd, so isolate the entire preflight.
 sys.path.insert(0, sys.argv[1])
-from mcp.server.fastmcp import FastMCP
-from satoshi_publisher import register, ChatFile
-from pydantic import TypeAdapter
-with tempfile.TemporaryDirectory() as d:
+with tempfile.TemporaryDirectory(dir="/tmp", prefix="satoshi-preflight-") as d:
+    os.chdir(d)
+    from mcp.server.fastmcp import FastMCP
+    from satoshi_publisher import register, ChatFile
+    from pydantic import TypeAdapter
     pathlib.Path(d, "Data").mkdir()
     server = FastMCP("publisher-preflight")
     register(server, pathlib.Path(d))
@@ -47,6 +50,7 @@ with tempfile.TemporaryDirectory() as d:
     assert set(s["properties"]) == {"file_id","download_url","mime_type","file_name"}
     assert set(s["required"]) == {"file_id","download_url"}
     print("Preflight: five tools and file-input schema OK")
+    os.chdir("/")
 PYTEST
 then
   rm -f "$EXT"
@@ -62,7 +66,7 @@ marker = 'if __name__ == "__main__":'
 if s.count(marker) != 1 or "satoshi_publisher" in s:
     raise SystemExit("Unexpected startup structure; not patched")
 ast.parse(s)
-if not any(isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id=="ROOT" for t in n.targets) for n in ast.parse(s).body):
+if not any((isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id=="ROOT" for t in n.targets)) or (isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name) and n.target.id=="ROOT") for n in ast.parse(s).body):
     raise SystemExit("Existing ROOT definition not found; not patched")
 new = s.replace(marker, "from satoshi_publisher import register as _register_satoshi_publisher\n_register_satoshi_publisher(mcp, ROOT)\n\n" + marker, 1)
 ast.parse(new)
