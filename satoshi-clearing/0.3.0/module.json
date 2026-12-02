@@ -1,0 +1,65 @@
+{
+  "id": "satoshi-clearing",
+  "title": "Satoshi — Поляна трёх троп",
+  "description": "Готовая живая карта: приключение, шесть вариантов фона, анимации, звуки, эффекты. Импорт из компендиума без ручного подключения медиа.",
+  "version": "0.3.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13.351",
+    "maximum": "13"
+  },
+  "authors": [
+    {
+      "name": "Satoshi Workshop"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "relationships": {
+    "requires": [
+      {
+        "id": "satoshi-fx",
+        "type": "module",
+        "compatibility": {
+          "minimum": "0.2.0"
+        },
+        "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/module.json"
+      }
+    ]
+  },
+  "packs": [
+    {
+      "name": "adventures",
+      "label": "Поляна трёх троп — приключение",
+      "type": "Adventure",
+      "path": "packs/adventures",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Мастерская Сатоши — Поляна",
+      "sorting": "m",
+      "color": "#485c47",
+      "packs": [
+        "adventures"
+      ],
+      "folders": []
+    }
+  ],
+  "media": [
+    {
+      "type": "cover",
+      "url": "modules/satoshi-clearing/assets/cover.webp",
+      "caption": "Поляна трёх троп"
+    }
+  ],
+  "url": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules",
+  "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-clearing/module.json",
+  "download": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/download/satoshi-clearing-v0.3.0/satoshi-clearing-0.3.0.zip",
+  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/tag/satoshi-clearing-v0.3.0"
+}
