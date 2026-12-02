@@ -1,8 +1,11 @@
 // Satoshi Clearing 0.2.0. Map provider for the shared GM director.
-import { registerProvider, openDirector, refreshDirector } from "../../satoshi-fx/scripts/director.mjs";
 (function clearingModule(){
   "use strict";
   const MOD="satoshi-clearing", FX="satoshi-fx", DIR="satoshi-assets/clearing", W=2544,H=1904;
+  function director(){const d=game.modules.get(FX)?.api?.director;if(!d)throw Error("Требуется Satoshi FX 0.2.0");return d;}
+  const registerProvider=p=>director().registerProvider(p);
+  const openDirector=(...args)=>director().open(...args);
+  const refreshDirector=()=>game.modules.get(FX)?.api?.director?.refresh();
   const backgrounds=["day","night"].flatMap(m=>["empty","unlit","lit"].map(c=>m+"_"+c+".png"));
   const movies=["fire_day.mp4","fire_night.mp4",...["day","night"].flatMap(m=>["enter","idle","exit"].map(p=>"fox_"+p+"_"+m+".mp4"))];
   const effects=[

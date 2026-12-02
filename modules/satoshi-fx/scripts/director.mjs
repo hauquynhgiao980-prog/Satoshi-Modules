@@ -59,9 +59,11 @@ export function openDirector(id,tab){
   panel.render(panel.rendered?{force:true}:{force:true,position}).catch(e=>ui.notifications.error(e.message));return panel;
 }
 function toggle(){requireGM();if(panel?.rendered)return panel.close();return openDirector();}
-Hooks.once("init",()=>{
+Hooks.once("setup",()=>{
   const mod=game.modules.get(MOD);if(!mod?.api)throw Error("Satoshi FX API missing");
   mod.api.director={version:"0.2.0",registerProvider,open:openDirector,toggle,refresh:refreshDirector,providers:()=>[...providers.values()].map(({id,title})=>({id,title}))};
+});
+Hooks.once("init",()=>{
   game.keybindings.register(MOD,"director",{name:"Satoshi · Пульт мастера",hint:"Открыть или закрыть общий пульт. F8 остаётся для Непреклонного.",editable:[{key:"F7"}],restricted:true,onDown:()=>{if(!game.user?.isGM)return false;toggle();return true;}});
 });
 for(const hook of ["canvasReady","createScene","deleteScene","updateScene"])Hooks.on(hook,()=>{if(game.user?.isGM)refreshDirector();});

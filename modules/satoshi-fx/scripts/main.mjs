@@ -248,7 +248,7 @@ void main(){vec2 p=(vUv-.5)*2.;float r=length(p);
     return {preset,state:validateState(state??{})};
   }
   const api={
-    version:"0.1.0",validate:validatePreset,getPreset,
+    version:"0.2.0",validate:validatePreset,getPreset,
     async preview(preset="clearing",state={}){
       const scene=requireScene();const p=typeof preset==="string"?await getPreset(preset):preset;
       if(canvas.scene?.id!==scene.id)throw Error("Scene changed");
