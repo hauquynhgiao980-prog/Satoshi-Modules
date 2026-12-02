@@ -15,5 +15,9 @@
   ],
   "esmodules": [
     "scripts/main.mjs"
-  ]
+  ],
+  "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/module.json",
+  "download": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/0.1.0/satoshi-fx.zip",
+  "url": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/tree/main/modules/satoshi-fx",
+  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/blob/main/modules/satoshi-fx/README.md"
 }
