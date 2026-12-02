@@ -1,4 +1,4 @@
-// Satoshi Clearing 0.1.0 alpha. Foundry VTT 13 / PIXI 7. Independent scene module.
+// Satoshi Clearing 0.1.1 alpha. Foundry VTT 13 / PIXI 7. Independent scene module.
 (function clearingModule(){
   "use strict";
   const MOD="satoshi-clearing", FX="satoshi-fx", DIR="satoshi-assets/clearing", W=2544,H=1904;
@@ -48,8 +48,23 @@
   function requireGM(){if(!game.user?.isGM)throw Error("Только мастер");}
   function requireScene(){requireGM();const s=currentScene();if(!managed(s))throw Error("Откройте сцену «Поляна трёх троп»");if(s.width!==W||s.height!==H)throw Error("Размер сцены должен быть 2544 × 1904");return s;}
   function fp(){return foundry.applications.apps.FilePicker;}
+  async function ensureAssetDirectory(){
+    const picker=fp();
+    for(const [parent,name] of [["","satoshi-assets"],["satoshi-assets","clearing"]]){
+      const path=parent?parent+"/"+name:name;
+      const exists=async()=>{
+        const r=await picker.browse("data",parent);
+        if(!Array.isArray(r?.dirs))throw Error("Cannot inspect folder "+parent);
+        return r.dirs.some(p=>String(p).split("/").filter(Boolean).pop()===name);
+      };
+      if(await exists())continue;
+      try{await picker.createDirectory("data",path);}catch(error){if(!(await exists()))throw error;}
+      if(!(await exists()))throw Error("Cannot create asset folder "+path);
+    }
+  }
   async function checkAssets(){
     requireGM();
+    await ensureAssetDirectory();
     const res=await fp().browse("data",DIR);
     const names=new Set((res.files??[]).map(p=>decodeURIComponent(p.split("/").pop())));
     assetInfo={count:knownFiles.filter(p=>names.has(p)).length,total:knownFiles.length,missing:knownFiles.filter(p=>!names.has(p)),names};
@@ -312,7 +327,7 @@
     async _renderHTML(){
       const el=document.createElement("div");el.className="sc-body";
       const scene=currentScene(),isManaged=managed(scene),s=stateFor(scene);
-      let html='<div class="sc-head"><div class="sc-kicker">SATOSHI WORKSHOP / 0.1.0 ALPHA</div><h2>Поляна трёх троп</h2><p>2544 × 1904 · Пульт мастера</p></div>';
+      let html='<div class="sc-head"><div class="sc-kicker">SATOSHI WORKSHOP / 0.1.1 ALPHA</div><h2>Поляна трёх троп</h2><p>2544 × 1904 · Пульт мастера</p></div>';
       html+=section("Комплект и сцена",'<div class="sc-row">'+btn("Загрузить комплект","upload")+btn("Проверить файлы","check")+btn("Создать / открыть","create")+'</div><input type="file" multiple accept=".png,.mp4,.ogg,.mp3" data-sc-files hidden><p class="sc-status" data-upload-status>'+esc(assetInfo?"Файлы: "+assetInfo.count+"/"+assetInfo.total+(assetInfo.missing.length?" · не хватает "+assetInfo.missing.length:" · комплект полный"):"Проверка комплекта не запускалась")+'</p>'+(assetInfo?.missing.length?'<details><summary>Отсутствующие файлы</summary><p>'+esc(assetInfo.missing.join(", "))+'</p></details>':"")+(isManaged?'<div class="sc-row">'+btn("Активировать для игроков","activate")+btn("Восстановить эффекты / звук","repair")+'</div>':'<p class="sc-status">Откройте или создайте управляемую сцену. Другие сцены не изменяются.</p>'));
       if(isManaged){
         html+=section("Состояния",'<div class="sc-grid">'+Object.entries(presets).map(([k,p])=>btn(p.label,"preset",k)).join("")+'</div><div class="sc-row">'+btn("☀ День","mood","day",s.mood==="day")+btn("☾ Ночь","mood","night",s.mood==="night")+'</div><div class="sc-grid">'+[["empty","Пустая"],["unlit","Лагерь без огня"],["lit","Горящий костёр"]].map(([k,l])=>btn(l,"camp",k,s.camp===k)).join("")+'</div>');
@@ -364,7 +379,7 @@
     else if(t>=nextNature){nextNature=t+45000+Math.random()*105000;const list=s.mood==="night"?["wolf","owl","twig","rustle"]:["raven","wings","twig","rustle"];trigger(list[Math.floor(Math.random()*list.length)]).catch(e=>console.warn(MOD,e));}
   }
   Hooks.once("init",()=>{
-    game.modules.get(MOD).api={version:"0.1.0",open,createOrOpen,checkAssets,preset,trigger,status:()=>({scene:currentScene()?.name,managed:managed(currentScene()),state:managed(currentScene())?stateFor(currentScene()):null,runtime:!!runtime,assets:assetInfo&&{count:assetInfo.count,total:assetInfo.total,missing:assetInfo.missing}})};
+    game.modules.get(MOD).api={version:"0.1.1",open,createOrOpen,checkAssets,preset,trigger,status:()=>({scene:currentScene()?.name,managed:managed(currentScene()),state:managed(currentScene())?stateFor(currentScene()):null,runtime:!!runtime,assets:assetInfo&&{count:assetInfo.count,total:assetInfo.total,missing:assetInfo.missing}})};
   });
   Hooks.on("getSceneControlButtons",controls=>{
     if(!game.user?.isGM||!controls.tokens?.tools)return;
