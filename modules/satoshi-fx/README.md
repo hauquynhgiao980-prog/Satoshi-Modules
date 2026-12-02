@@ -26,3 +26,6 @@ State fields: mood day/night; wind and fog 0..1; direction 0..360 degrees (+x cl
 Foliage polygons: pixel coords, soft edge, amplitude up to 8. Uses source texture only inside mask; unsupported source backgrounds skip foliage. Particles: count <=200 per emitter, rate <=40/s, kind leaf/spark/firefly/dust; size/speed/alpha. Fog: alpha, color. Glow: anchor, radius, alpha, color. Wander: anchor, radius, size, speed, optional module PNG/WebP texture; default procedural moth.
 
 Alpha limitations: no browser/GL test yet; foliage approximation may require manually painted mask and occlusion work. No LOD or per-client quality control yet. Use a static map; masking does not create independent moving foreground canopy geometry. Real animal locomotion needs a proper sprite sheet.
+## Install from Foundry Setup
+
+Manifest: https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/module.json
