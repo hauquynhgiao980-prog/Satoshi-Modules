@@ -1,8 +1,8 @@
 {
   "id": "satoshi-clearing",
-  "title": "Satoshi — Поляна трёх троп",
-  "description": "Готовая живая карта: приключение, шесть вариантов фона, анимации, звуки, эффекты. Импорт из компендиума без ручного подключения медиа.",
-  "version": "0.3.0",
+  "title": "Three Trails Clearing",
+  "description": "An animated forest clearing with six map states, wildlife, weather, ambient sound, terrain walls, and native day/night lighting. Ready-to-import Adventure for Foundry VTT 13.",
+  "version": "0.3.1",
   "compatibility": {
     "minimum": "13",
     "verified": "13.351",
@@ -22,7 +22,7 @@
         "id": "satoshi-fx",
         "type": "module",
         "compatibility": {
-          "minimum": "0.2.0"
+          "minimum": "0.2.1"
         },
         "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/module.json"
       }
@@ -31,7 +31,7 @@
   "packs": [
     {
       "name": "adventures",
-      "label": "Поляна трёх троп — приключение",
+      "label": "Three Trails Clearing — Adventure",
       "type": "Adventure",
       "path": "packs/adventures",
       "ownership": {
@@ -42,7 +42,7 @@
   ],
   "packFolders": [
     {
-      "name": "Мастерская Сатоши — Поляна",
+      "name": "Three Trails Clearing",
       "sorting": "m",
       "color": "#485c47",
       "packs": [
@@ -60,6 +60,6 @@
   ],
   "url": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules",
   "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-clearing/module.json",
-  "download": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/download/satoshi-clearing-v0.3.0/satoshi-clearing-0.3.0.zip",
-  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/tag/satoshi-clearing-v0.3.0"
+  "download": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/download/satoshi-clearing-v0.3.1/satoshi-clearing-0.3.1.zip",
+  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/tag/satoshi-clearing-v0.3.1"
 }

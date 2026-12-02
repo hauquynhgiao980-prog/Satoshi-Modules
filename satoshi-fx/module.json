@@ -1,8 +1,8 @@
 {
   "id": "satoshi-fx",
-  "title": "Satoshi FX — Мастерская Сатоши",
-  "description": "Общий движок визуальных эффектов и единый режиссёрский пульт мастера. Не добавляет кнопок в левую панель сцены.",
-  "version": "0.2.0",
+  "title": "Map Effects & Director",
+  "description": "Shared procedural effects engine and GM director for animated Foundry VTT maps.",
+  "version": "0.2.1",
   "compatibility": {
     "minimum": "13",
     "verified": "13.351",
@@ -18,16 +18,16 @@
     "scripts/director.mjs"
   ],
   "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/module.json",
-  "download": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/0.2.0/satoshi-fx.zip",
+  "download": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/download/satoshi-fx-v0.2.1/satoshi-fx-0.2.1.zip",
   "url": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/tree/main/modules/satoshi-fx",
-  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/blob/main/modules/satoshi-fx/README.md",
+  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/tag/satoshi-fx-v0.2.1",
   "styles": [
     "styles/director.css"
   ],
   "packs": [
     {
       "name": "macros",
-      "label": "Пульт мастера",
+      "label": "GM Director",
       "path": "packs/macros",
       "type": "Macro",
       "ownership": {
@@ -38,7 +38,7 @@
   ],
   "packFolders": [
     {
-      "name": "Мастерская Сатоши",
+      "name": "Map Effects & Director",
       "sorting": "m",
       "color": "#485c47",
       "packs": [

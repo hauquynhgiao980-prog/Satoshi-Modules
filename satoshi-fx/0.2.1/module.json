@@ -1,0 +1,50 @@
+{
+  "id": "satoshi-fx",
+  "title": "Map Effects & Director",
+  "description": "Shared procedural effects engine and GM director for animated Foundry VTT maps.",
+  "version": "0.2.1",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13.351",
+    "maximum": "13"
+  },
+  "authors": [
+    {
+      "name": "Satoshi Workshop"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.mjs",
+    "scripts/director.mjs"
+  ],
+  "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/module.json",
+  "download": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/download/satoshi-fx-v0.2.1/satoshi-fx-0.2.1.zip",
+  "url": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/tree/main/modules/satoshi-fx",
+  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/tag/satoshi-fx-v0.2.1",
+  "styles": [
+    "styles/director.css"
+  ],
+  "packs": [
+    {
+      "name": "macros",
+      "label": "GM Director",
+      "path": "packs/macros",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Map Effects & Director",
+      "sorting": "m",
+      "color": "#485c47",
+      "packs": [
+        "macros"
+      ],
+      "folders": []
+    }
+  ]
+}

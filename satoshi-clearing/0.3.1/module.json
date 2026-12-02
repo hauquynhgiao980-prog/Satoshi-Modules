@@ -1,0 +1,65 @@
+{
+  "id": "satoshi-clearing",
+  "title": "Three Trails Clearing",
+  "description": "An animated forest clearing with six map states, wildlife, weather, ambient sound, terrain walls, and native day/night lighting. Ready-to-import Adventure for Foundry VTT 13.",
+  "version": "0.3.1",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13.351",
+    "maximum": "13"
+  },
+  "authors": [
+    {
+      "name": "Satoshi Workshop"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "relationships": {
+    "requires": [
+      {
+        "id": "satoshi-fx",
+        "type": "module",
+        "compatibility": {
+          "minimum": "0.2.1"
+        },
+        "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/module.json"
+      }
+    ]
+  },
+  "packs": [
+    {
+      "name": "adventures",
+      "label": "Three Trails Clearing — Adventure",
+      "type": "Adventure",
+      "path": "packs/adventures",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Three Trails Clearing",
+      "sorting": "m",
+      "color": "#485c47",
+      "packs": [
+        "adventures"
+      ],
+      "folders": []
+    }
+  ],
+  "media": [
+    {
+      "type": "cover",
+      "url": "modules/satoshi-clearing/assets/cover.webp",
+      "caption": "Поляна трёх троп"
+    }
+  ],
+  "url": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules",
+  "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-clearing/module.json",
+  "download": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/download/satoshi-clearing-v0.3.1/satoshi-clearing-0.3.1.zip",
+  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/tag/satoshi-clearing-v0.3.1"
+}
