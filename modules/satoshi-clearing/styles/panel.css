@@ -1,0 +1,25 @@
+
+.satoshi-clearing .window-content{padding:0;background:#171d1b;color:#e7e5d7;overflow:hidden}
+.satoshi-clearing .sc-body{overflow:auto;height:100%;padding:14px;box-sizing:border-box;scrollbar-color:#6b7867 #202923;font-size:13px}
+.satoshi-clearing .sc-head{padding:10px 12px 13px;border-bottom:1px solid #415045;margin-bottom:12px;background:linear-gradient(115deg,#27382d,#1b2420)}
+.satoshi-clearing .sc-kicker{font-size:10px;letter-spacing:1.6px;color:#a6bc91}
+.satoshi-clearing h2{color:#f3e7c6;font-size:21px;margin:6px 0;border:none;text-shadow:none}
+.satoshi-clearing h3{font-family:inherit;font-size:12px;font-weight:700;color:#c2c8a9;letter-spacing:.7px;text-transform:uppercase;margin:0 0 8px;border:none}
+.satoshi-clearing p{margin:4px 0}
+.satoshi-clearing .sc-section{background:#202923;border:1px solid #3c493d;border-radius:6px;padding:10px;margin-bottom:9px}
+.satoshi-clearing .sc-row,.satoshi-clearing .sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.satoshi-clearing .sc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.satoshi-clearing .sc-btn{display:block;width:100%;min-height:31px;height:auto;line-height:1.25;padding:6px 7px;border-radius:4px;border:1px solid #526153;background:#303b32;color:#e1e4d7;font:inherit;white-space:normal;box-shadow:none;text-shadow:none;text-align:center;cursor:pointer}
+.satoshi-clearing .sc-btn:hover{border-color:#b9c9a3;background:#41503e}
+.satoshi-clearing .sc-btn.is-active{background:#4a633e;border-color:#96b581;color:#f6f7e9}
+.satoshi-clearing .sc-btn.sc-danger{background:#653b37;border-color:#96635d}
+.satoshi-clearing .sc-status{font-size:11px;color:#a4b09f;line-height:1.4;overflow-wrap:anywhere}
+.satoshi-clearing .sc-slider{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:6px;align-items:center;margin:3px 0;color:#d9ddcf;font-size:12px}
+.satoshi-clearing .sc-slider input{width:100%;min-width:0;accent-color:#9bb77d}
+.satoshi-clearing .sc-slider output{text-align:right;font-variant-numeric:tabular-nums}
+.satoshi-clearing .sc-sound{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin:4px 0}
+.satoshi-clearing .sc-sound .sc-btn{text-align:left}
+.satoshi-clearing .sc-sound .sc-slider{grid-template-columns:minmax(0,1fr) 36px}
+.satoshi-clearing .sc-sound .sc-slider>span:empty{display:none}
+.satoshi-clearing .sc-sound .sc-remove{width:27px;text-align:center}
+.satoshi-clearing details{font-size:11px;color:#c0b9a2;overflow-wrap:anywhere}
