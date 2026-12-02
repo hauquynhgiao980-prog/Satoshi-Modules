@@ -1,0 +1,409 @@
+{
+  "resolution": [
+    2544,
+    1904
+  ],
+  "origins": {
+    "campfire.ogg": "campfire_00001.flac",
+    "crickets.ogg": "freesound_community-ambience-night-field-cricket-01-7015.mp3",
+    "forest.ogg": "soundreality-forest-ambience-540695.mp3",
+    "morning.ogg": "freesound_community-morning-forest-ambiance-17045.mp3",
+    "rain.ogg": "freesound_community-180219-rain-modulating-light-drips-on-leaves-bahamasflac-14871.mp3",
+    "wolf.mp3": "dragon-studio-a-lone-wolf-cries-359871.mp3",
+    "owl.mp3": "lazychillzone-owl-hooting-223549.mp3",
+    "fox.mp3": "freesound_community-fox-scream-27647.mp3",
+    "raven.mp3": "tanweraman-raven-solo-call-horror-and-night-242219.mp3",
+    "wings.mp3": "dragon-studio-bird-wings-463212.mp3",
+    "rustle.mp3": "tanweraman-leaves-rustling-2-329002.mp3",
+    "twig.mp3": "freesound_community-twig-snap-06-103634.mp3",
+    "sobbing.mp3": "ribhavagrawal-a-woman-sobbing-type-3-265497.mp3",
+    "undead.mp3": "u_vrxulot02c-zombie-hoard-ambience-331180.mp3",
+    "bones.mp3": "dragon-studio-bones-cracking-482875.mp3",
+    "whisper.mp3": "freesound_community-creepy-whispering-6690.mp3",
+    "ghost.mp3": "kalsstockmedia-ghostly-scary-whisper-i-am-coming-for-you-2-241678.mp3",
+    "ghost_female.mp3": "fadingembersaudio-creepy-female-ghost-whispers-430175 (1).mp3",
+    "fire_day.mp4": "campfire_loop_00001_.mp4 (video stream only)",
+    "fire_night.mp4": "campfire_loop_00004_.mp4 (video stream only)",
+    "day_empty.webp": "day_empty.png",
+    "day_lit.webp": "day_lit.png",
+    "day_unlit.webp": "day_unlit.png",
+    "fire_day.webm": "fire_day.mp4",
+    "fire_night.webm": "fire_night.mp4",
+    "fox_enter_day.webm": "fox_enter_day.mp4",
+    "fox_exit_day.webm": "fox_exit_day.mp4",
+    "fox_idle_day.webm": "fox_idle_day.mp4",
+    "night_empty.webp": "night_empty.png",
+    "night_lit.webp": "night_lit.png",
+    "night_unlit.webp": "night_unlit.png",
+    "fox_enter_night.webm": "fox_enter_night.mp4",
+    "fox_idle_night.webm": "fox_idle_night.mp4",
+    "fox_exit_night.webm": "fox_exit_night.mp4"
+  },
+  "notes": [
+    "Three day originals extracted from the user RARs unchanged, night variants from SATOSHI_CLEARING_NIGHT.zip matched to original SHA256.",
+    "Day fox phases from SATOSHI_FOX_EVENT_V2.zip; night phases use the same linear mix, gamma and gains as night empty map, reencoded without resizing.",
+    "Pixabay source filenames retained for license review. No commercial redistribution until individual asset licenses verified.",
+    "Local candidate 0.3.1: only 32 runtime media files are packaged; original PNG/MP4 hashes remain in encoding-report.json and originals are retained separately on VDS. No public redistribution until asset rights are verified."
+  ],
+  "missing": [
+    "wind.ogg",
+    "thunder_close.mp3",
+    "thunder_roll.mp3",
+    "thunder_far.mp3",
+    "tree.mp3",
+    "gust.mp3",
+    "steps.mp3",
+    "steps_dry.mp3"
+  ],
+  "files": [
+    {
+      "name": "bones.mp3",
+      "bytes": 61440,
+      "sha256": "0928055ab85393c83c2d1539e769e8cb18d888425e12daf6c87ba7276acb88b6"
+    },
+    {
+      "name": "campfire.ogg",
+      "bytes": 284616,
+      "sha256": "f5a4c40d6ceb313c0675aeaecc55d5b7b7d139bc50c852c73a681e30c52f0b71"
+    },
+    {
+      "name": "crickets.ogg",
+      "bytes": 696024,
+      "sha256": "954f1d758d5fb3f166e49541905acf10253a652c195ebd15022bc14397aa4752"
+    },
+    {
+      "name": "day_empty.webp",
+      "bytes": 1912986,
+      "sha256": "d5a14de6c83cbe60ffe4de7c7247d7061e9e02c1ec31b4b5d9ef1438ef68fb0a"
+    },
+    {
+      "name": "day_lit.webp",
+      "bytes": 1867998,
+      "sha256": "8fb7530ca4afd26c8baa289c5260f1618bad76550a7f7244a201ff9266aca498"
+    },
+    {
+      "name": "day_unlit.webp",
+      "bytes": 1866442,
+      "sha256": "797a1d975bf417a71d36af5bae8043abea9fb25f5f00e53e2af2abec3a59b6d1"
+    },
+    {
+      "name": "fire_day.webm",
+      "bytes": 730105,
+      "sha256": "f4b555891e921becdf9e1d307a5b46657f272ed836c1fb038aca067189af91cd"
+    },
+    {
+      "name": "fire_night.webm",
+      "bytes": 2558212,
+      "sha256": "6d83a38d03f81231d8c21d36fdaa32fbbfafeeaa6eb3431c05cca077512ab8c1"
+    },
+    {
+      "name": "forest.ogg",
+      "bytes": 5798922,
+      "sha256": "52f8805e3df80e08488374892063e58aba502ed17147d4a58c1b84bb367d1d4d"
+    },
+    {
+      "name": "fox_enter_day.webm",
+      "bytes": 1613493,
+      "sha256": "b083c079874851f72ebb133c98cbebae24891652a94e89467f29b2005ca66641"
+    },
+    {
+      "name": "fox_enter_night.webm",
+      "bytes": 888820,
+      "sha256": "a54712f3a296a310a8c35b88051af60cf17fd54291386aae96fb927783faa905"
+    },
+    {
+      "name": "fox_exit_day.webm",
+      "bytes": 1556745,
+      "sha256": "3a6eef56655511dab134def640444f7dc76f7150357bef8025408a4d437da5ae"
+    },
+    {
+      "name": "fox_exit_night.webm",
+      "bytes": 868148,
+      "sha256": "4d647e55c7fc3f26954eab601ce4e6b20e85ad1bd7fce297df2f3075bb35294a"
+    },
+    {
+      "name": "fox_idle_day.webm",
+      "bytes": 1014594,
+      "sha256": "a4e12b3b435070b9fd58254a71ecc8ca99284013e51424875455ee6be3309eca"
+    },
+    {
+      "name": "fox_idle_night.webm",
+      "bytes": 533436,
+      "sha256": "f176c1d9211150043796ad9b268172a18eb2e2be48826adfddb527e5124b805b"
+    },
+    {
+      "name": "fox.mp3",
+      "bytes": 1071360,
+      "sha256": "4ce99d089f2afa25846b7f4cdaf5bf30a94eaf61858ca40af8c3955872501b86"
+    },
+    {
+      "name": "ghost_female.mp3",
+      "bytes": 517632,
+      "sha256": "4ce0cd6d104c7db80ee30e8d85669ac79e0091d7e7c1aa1cd8fa595d848f582a"
+    },
+    {
+      "name": "ghost.mp3",
+      "bytes": 259134,
+      "sha256": "cc2b0fe6b179f4a0815656c692de6cf813fdccd3e30b6b3181867b553f7772b5"
+    },
+    {
+      "name": "morning.ogg",
+      "bytes": 1514130,
+      "sha256": "fac851a51b60b01b1860a69e7aec760a9049dca831a5035a9133c8fc73287cd1"
+    },
+    {
+      "name": "night_empty.webp",
+      "bytes": 1568042,
+      "sha256": "f3d0b308a679bc97ebbb66f81bf7213dcbba2a60a26c48a00c858c6ae896ed69"
+    },
+    {
+      "name": "night_lit.webp",
+      "bytes": 1596940,
+      "sha256": "a10c46b0e587cf9ceb442b8e31d3eded399885d4f5e8682bea35c43b0082b49b"
+    },
+    {
+      "name": "night_unlit.webp",
+      "bytes": 1589494,
+      "sha256": "2fe962a734e488d899b48ff91a47e7263b7f2ee33c43b3ba29cba143051cc9a9"
+    },
+    {
+      "name": "owl.mp3",
+      "bytes": 114520,
+      "sha256": "aab98b7d6f7c60f37cefc03c88339077406ac41a8f3fddb0921c95910c237fbc"
+    },
+    {
+      "name": "rain.ogg",
+      "bytes": 1220758,
+      "sha256": "6c50528bc17cbb90d4ccab19dbe80506f4d97ed96a0acf2ad2a7edab38498ffa"
+    },
+    {
+      "name": "raven.mp3",
+      "bytes": 94458,
+      "sha256": "0319b5f529487f8bdba823ba978bee4348b7a95cf53ea8206188000e1747f0e1"
+    },
+    {
+      "name": "rustle.mp3",
+      "bytes": 55170,
+      "sha256": "8b9765de50a48c5e0d3e85632a7f0bb4e87d7a1bc1b7579a6f390c90dfb4859d"
+    },
+    {
+      "name": "sobbing.mp3",
+      "bytes": 259134,
+      "sha256": "61334d86abf96ee09d430db3781b450bac9a20b05a6fa62198a5f3dd254aca66"
+    },
+    {
+      "name": "twig.mp3",
+      "bytes": 81600,
+      "sha256": "279a4f064e074aeb11ca4e23c6a2a7f3d1711c7a142bda11b6ff1f6818762571"
+    },
+    {
+      "name": "undead.mp3",
+      "bytes": 311040,
+      "sha256": "54a5f23fe74cf94c2a3484cf6bf7aa49c53beafda546a38c48de7f9a4a36df0a"
+    },
+    {
+      "name": "whisper.mp3",
+      "bytes": 79680,
+      "sha256": "dfc2c6a9ed8b02287d1c427609cc6b76f474aa8e421ed4587681b0d121686a11"
+    },
+    {
+      "name": "wings.mp3",
+      "bytes": 157440,
+      "sha256": "65b5c3dd7faec1a59f3a3660b6fe7067915565a5390a08efeba637b0a9173bfb"
+    },
+    {
+      "name": "wolf.mp3",
+      "bytes": 251611,
+      "sha256": "fd71c5307bfb0c3afcc35b81ce7b07c57275c47e2086daad05fd5b3c79b68b65"
+    }
+  ],
+  "optimizedMedia": {
+    "version": 1,
+    "files": [
+      {
+        "source": "day_empty.png",
+        "file": "day_empty.webp",
+        "source_bytes": 9639142,
+        "bytes": 1912986,
+        "source_sha256": "31d7752d75b262f9fa348c0df29d171e8e7d3d2c669e2ff8b53e173cdb29b27d",
+        "sha256": "d5a14de6c83cbe60ffe4de7c7247d7061e9e02c1ec31b4b5d9ef1438ef68fb0a",
+        "width": 2544,
+        "height": 1904,
+        "quality": 92,
+        "psnr_db": 39.84
+      },
+      {
+        "source": "day_lit.png",
+        "file": "day_lit.webp",
+        "source_bytes": 9697271,
+        "bytes": 1867998,
+        "source_sha256": "0d6bd89a0df9a54fd71539fb03fc25e4efdf3a741e00f2de22bdd5b56ddbf200",
+        "sha256": "8fb7530ca4afd26c8baa289c5260f1618bad76550a7f7244a201ff9266aca498",
+        "width": 2544,
+        "height": 1904,
+        "quality": 92,
+        "psnr_db": 41.69
+      },
+      {
+        "source": "day_unlit.png",
+        "file": "day_unlit.webp",
+        "source_bytes": 9698699,
+        "bytes": 1866442,
+        "source_sha256": "af9f62073a1d90f22523babaa45e22b4b92d3365f1c2a6fc493562bbcd374e67",
+        "sha256": "797a1d975bf417a71d36af5bae8043abea9fb25f5f00e53e2af2abec3a59b6d1",
+        "width": 2544,
+        "height": 1904,
+        "quality": 92,
+        "psnr_db": 41.61
+      },
+      {
+        "source": "fire_day.mp4",
+        "file": "fire_day.webm",
+        "source_bytes": 857009,
+        "bytes": 730105,
+        "source_sha256": "26a0eaa6d4fb5fde5a94391594d99a9ecd2f89f60982ce7c164d070ccd518732",
+        "sha256": "f4b555891e921becdf9e1d307a5b46657f272ed836c1fb038aca067189af91cd",
+        "codec_name": "vp9",
+        "width": 512,
+        "height": 512,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "107"
+      },
+      {
+        "source": "fire_night.mp4",
+        "file": "fire_night.webm",
+        "source_bytes": 3108440,
+        "bytes": 2558212,
+        "source_sha256": "51dc233306c175e1c77ff04cb4e49037c1b37b45d1e0c9d365de1729d836acb5",
+        "sha256": "6d83a38d03f81231d8c21d36fdaa32fbbfafeeaa6eb3431c05cca077512ab8c1",
+        "codec_name": "vp9",
+        "width": 1440,
+        "height": 1440,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "56"
+      },
+      {
+        "source": "fox_enter_day.mp4",
+        "file": "fox_enter_day.webm",
+        "source_bytes": 2688311,
+        "bytes": 1613493,
+        "source_sha256": "54266238b122f9797646b47f2c6be9ebc0da933e0b798dc4f7a62325abe98831",
+        "sha256": "b083c079874851f72ebb133c98cbebae24891652a94e89467f29b2005ca66641",
+        "codec_name": "vp9",
+        "width": 768,
+        "height": 640,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "121"
+      },
+      {
+        "source": "fox_exit_day.mp4",
+        "file": "fox_exit_day.webm",
+        "source_bytes": 2717308,
+        "bytes": 1556745,
+        "source_sha256": "f680af97de7725730f759c1aee3c7b0f3b21e3a9a0933448d54683feb746f9e3",
+        "sha256": "3a6eef56655511dab134def640444f7dc76f7150357bef8025408a4d437da5ae",
+        "codec_name": "vp9",
+        "width": 768,
+        "height": 640,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "123"
+      },
+      {
+        "source": "fox_idle_day.mp4",
+        "file": "fox_idle_day.webm",
+        "source_bytes": 1345600,
+        "bytes": 1014594,
+        "source_sha256": "9ceeb86ce0891194bf8f50be1db01f24837e83e1f91ff609a6a9e87ad84218c9",
+        "sha256": "a4e12b3b435070b9fd58254a71ecc8ca99284013e51424875455ee6be3309eca",
+        "codec_name": "vp9",
+        "width": 768,
+        "height": 640,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "90"
+      },
+      {
+        "source": "night_empty.png",
+        "file": "night_empty.webp",
+        "source_bytes": 8104531,
+        "bytes": 1568042,
+        "source_sha256": "3a4ecb61c99bb17a9534188fa505768861074392f6991f60aaee014964f65d18",
+        "sha256": "f3d0b308a679bc97ebbb66f81bf7213dcbba2a60a26c48a00c858c6ae896ed69",
+        "width": 2544,
+        "height": 1904,
+        "quality": 92,
+        "psnr_db": 39.32
+      },
+      {
+        "source": "night_lit.png",
+        "file": "night_lit.webp",
+        "source_bytes": 8049958,
+        "bytes": 1596940,
+        "source_sha256": "176f2e4196445136f4da7bb0f016861a9d15c8c47fd86bd97f841a76bb945a79",
+        "sha256": "a10c46b0e587cf9ceb442b8e31d3eded399885d4f5e8682bea35c43b0082b49b",
+        "width": 2544,
+        "height": 1904,
+        "quality": 92,
+        "psnr_db": 38.86
+      },
+      {
+        "source": "night_unlit.png",
+        "file": "night_unlit.webp",
+        "source_bytes": 8052644,
+        "bytes": 1589494,
+        "source_sha256": "41ae4102b65e164a9606ae0b08bdc027be640ce776928806908e8d14491f01a9",
+        "sha256": "2fe962a734e488d899b48ff91a47e7263b7f2ee33c43b3ba29cba143051cc9a9",
+        "width": 2544,
+        "height": 1904,
+        "quality": 92,
+        "psnr_db": 38.9
+      },
+      {
+        "source": "fox_enter_night.mp4",
+        "file": "fox_enter_night.webm",
+        "source_bytes": 998830,
+        "bytes": 888820,
+        "source_sha256": "acb1753b2462a30ff3dbf0972ee8ce1442b87720d8089cbe2660079231174a87",
+        "sha256": "a54712f3a296a310a8c35b88051af60cf17fd54291386aae96fb927783faa905",
+        "crf": 22,
+        "codec_name": "vp9",
+        "width": 768,
+        "height": 640,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "121"
+      },
+      {
+        "source": "fox_idle_night.mp4",
+        "file": "fox_idle_night.webm",
+        "source_bytes": 642288,
+        "bytes": 533436,
+        "source_sha256": "cabed57c5f7434aba38ecea2c1466c846d5fbd29069ff5fb9f8500699e99ca5d",
+        "sha256": "f176c1d9211150043796ad9b268172a18eb2e2be48826adfddb527e5124b805b",
+        "crf": 22,
+        "codec_name": "vp9",
+        "width": 768,
+        "height": 640,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "90"
+      },
+      {
+        "source": "fox_exit_night.mp4",
+        "file": "fox_exit_night.webm",
+        "source_bytes": 990807,
+        "bytes": 868148,
+        "source_sha256": "8e3fbfd9dba4dd9db3be96a4dddc8166b75cbaed3209218997cf27a85d64db19",
+        "sha256": "4d647e55c7fc3f26954eab601ce4e6b20e85ad1bd7fce297df2f3075bb35294a",
+        "crf": 22,
+        "codec_name": "vp9",
+        "width": 768,
+        "height": 640,
+        "avg_frame_rate": "24/1",
+        "nb_read_frames": "123"
+      }
+    ],
+    "notes": [
+      "All 6 backgrounds use WebP quality 92; all 8 clips use VP9, preserving dimensions and frame counts.",
+      "Originals retained in place for rollback."
+    ]
+  },
+  "packageScope": "private local candidate; no original PNG/MP4, no world data"
+}

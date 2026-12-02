@@ -2,9 +2,9 @@
   "_id": "SatClearAdv00001",
   "_key": "!adventures!SatClearAdv00001",
   "name": "Поляна трёх троп",
-  "img": "modules/satoshi-clearing/assets/placeholder.svg",
-  "caption": "Мастерская Сатоши · 2544 × 1904",
-  "description": "<p>Импортируйте сцену. Откройте общий пульт клавишей F7, перейдите во вкладку «Комплект», загрузите локальные медиа и подключите их к сцене. В архиве модуля нет частных изображений, видео и звуков.</p>",
+  "img": "modules/satoshi-clearing/assets/cover.webp",
+  "caption": "Three Trails Clearing · 2544 × 1904",
+  "description": "<p>Готовая живая лесная поляна: шесть фонов, анимация костра и лисы, звуки, штатные ландшафтные стены и три режима освещения. Старт: день, горящий костёр. Импортируйте приключение один раз; F7 — пульт мастера. Не перезаписывайте изменённую сцену без резервной копии.</p>",
   "scenes": [
     {
       "_id": "SatClearScene001",
@@ -13,43 +13,3660 @@
       "height": 1904,
       "padding": 0,
       "background": {
-        "src": "modules/satoshi-clearing/assets/placeholder.svg",
+        "src": "modules/satoshi-clearing/assets/media/day_lit.webp",
         "offsetX": 0,
         "offsetY": 0,
         "scaleX": 1,
         "scaleY": 1
       },
+      "thumb": "modules/satoshi-clearing/assets/cover.webp",
       "grid": {
-        "type": 0,
-        "size": 100,
+        "type": 1,
+        "size": 200,
         "distance": 5,
-        "units": "ft"
+        "units": "ft",
+        "alpha": 0.2,
+        "style": "solidLines",
+        "thickness": 1,
+        "color": "#000000"
       },
-      "tokenVision": false,
+      "tokenVision": true,
       "navigation": true,
       "active": false,
+      "environment": {
+        "darknessLevel": 0,
+        "globalLight": {
+          "enabled": true,
+          "bright": true,
+          "darkness": {
+            "min": 0,
+            "max": 1
+          }
+        }
+      },
       "flags": {
         "satoshi-clearing": {
           "managed": true,
-          "initialized": false,
+          "initialized": true,
           "state": {
             "mood": "day",
-            "camp": "empty"
+            "camp": "lit",
+            "fx": {
+              "canopies": true,
+              "ground-mist": false,
+              "day-dust": true,
+              "fire-glow": true,
+              "campfire-sparks": true,
+              "night-fireflies": true,
+              "woodland-moth": false,
+              "clouds": true,
+              "sunlight": true,
+              "sunlight-strong": false,
+              "moonlight": false,
+              "smoke": true,
+              "rain": false
+            },
+            "audio": {
+              "campfire": {
+                "on": true,
+                "volume": 0.55
+              },
+              "crickets": {
+                "on": false,
+                "volume": 0.3
+              },
+              "forest": {
+                "on": true,
+                "volume": 0.28
+              },
+              "morning": {
+                "on": false,
+                "volume": 0.32
+              },
+              "rain": {
+                "on": false,
+                "volume": 0.45
+              },
+              "wolf": {
+                "on": false,
+                "volume": 0.6
+              },
+              "owl": {
+                "on": false,
+                "volume": 0.45
+              },
+              "fox": {
+                "on": false,
+                "volume": 0.38
+              },
+              "raven": {
+                "on": false,
+                "volume": 0.48
+              },
+              "wings": {
+                "on": false,
+                "volume": 0.42
+              },
+              "rustle": {
+                "on": false,
+                "volume": 0.45
+              },
+              "twig": {
+                "on": false,
+                "volume": 0.55
+              },
+              "sobbing": {
+                "on": false,
+                "volume": 0.45
+              },
+              "undead": {
+                "on": false,
+                "volume": 0.55
+              },
+              "bones": {
+                "on": false,
+                "volume": 0.52
+              },
+              "whisper": {
+                "on": false,
+                "volume": 0.45
+              },
+              "ghost": {
+                "on": false,
+                "volume": 0.48
+              },
+              "ghost_female": {
+                "on": false,
+                "volume": 0.45
+              }
+            },
+            "wind": 0.25,
+            "direction": 35,
+            "fog": 0.25,
+            "rain": 0,
+            "fireVideo": true,
+            "fox": false,
+            "foxSince": 0,
+            "autoNature": false,
+            "autoThunder": false,
+            "nightLight": "moon"
           },
-          "customSounds": []
+          "customSounds": [],
+          "tacticalLighting": true,
+          "tacticalLightingBackup": {
+            "tokenVision": false,
+            "darknessLevel": 0,
+            "globalLightEnabled": false,
+            "globalLightBright": false
+          }
+        },
+        "satoshi-fx": {
+          "config": {
+            "preset": {
+              "version": 1,
+              "id": "three-trails-clearing",
+              "resolution": [
+                2544,
+                1904
+              ],
+              "anchors": {
+                "campfire": [
+                  1192,
+                  1008
+                ],
+                "moth": [
+                  1470,
+                  1070
+                ]
+              },
+              "effects": [
+                {
+                  "id": "canopies",
+                  "type": "foliage",
+                  "amplitude": 2.7,
+                  "polygons": [
+                    [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        784,
+                        0
+                      ],
+                      [
+                        786,
+                        48
+                      ],
+                      [
+                        682,
+                        84
+                      ],
+                      [
+                        666,
+                        168
+                      ],
+                      [
+                        552,
+                        178
+                      ],
+                      [
+                        518,
+                        124
+                      ],
+                      [
+                        432,
+                        132
+                      ],
+                      [
+                        344,
+                        76
+                      ],
+                      [
+                        274,
+                        134
+                      ],
+                      [
+                        150,
+                        128
+                      ],
+                      [
+                        128,
+                        242
+                      ],
+                      [
+                        0,
+                        256
+                      ]
+                    ],
+                    [
+                      [
+                        970,
+                        0
+                      ],
+                      [
+                        1580,
+                        0
+                      ],
+                      [
+                        1650,
+                        86
+                      ],
+                      [
+                        1584,
+                        146
+                      ],
+                      [
+                        1496,
+                        134
+                      ],
+                      [
+                        1440,
+                        202
+                      ],
+                      [
+                        1358,
+                        182
+                      ],
+                      [
+                        1270,
+                        112
+                      ],
+                      [
+                        1138,
+                        134
+                      ],
+                      [
+                        1040,
+                        86
+                      ]
+                    ],
+                    [
+                      [
+                        1698,
+                        0
+                      ],
+                      [
+                        2544,
+                        0
+                      ],
+                      [
+                        2544,
+                        388
+                      ],
+                      [
+                        2468,
+                        354
+                      ],
+                      [
+                        2386,
+                        370
+                      ],
+                      [
+                        2334,
+                        314
+                      ],
+                      [
+                        2276,
+                        366
+                      ],
+                      [
+                        2184,
+                        362
+                      ],
+                      [
+                        2138,
+                        310
+                      ],
+                      [
+                        2092,
+                        250
+                      ],
+                      [
+                        2014,
+                        240
+                      ],
+                      [
+                        2002,
+                        160
+                      ],
+                      [
+                        1910,
+                        102
+                      ],
+                      [
+                        1848,
+                        148
+                      ],
+                      [
+                        1756,
+                        90
+                      ]
+                    ],
+                    [
+                      [
+                        0,
+                        332
+                      ],
+                      [
+                        124,
+                        320
+                      ],
+                      [
+                        208,
+                        364
+                      ],
+                      [
+                        224,
+                        424
+                      ],
+                      [
+                        312,
+                        472
+                      ],
+                      [
+                        332,
+                        556
+                      ],
+                      [
+                        238,
+                        626
+                      ],
+                      [
+                        154,
+                        604
+                      ],
+                      [
+                        94,
+                        652
+                      ],
+                      [
+                        0,
+                        622
+                      ]
+                    ],
+                    [
+                      [
+                        2208,
+                        404
+                      ],
+                      [
+                        2348,
+                        362
+                      ],
+                      [
+                        2480,
+                        420
+                      ],
+                      [
+                        2544,
+                        432
+                      ],
+                      [
+                        2544,
+                        830
+                      ],
+                      [
+                        2480,
+                        794
+                      ],
+                      [
+                        2386,
+                        720
+                      ],
+                      [
+                        2328,
+                        648
+                      ],
+                      [
+                        2296,
+                        546
+                      ],
+                      [
+                        2238,
+                        524
+                      ]
+                    ],
+                    [
+                      [
+                        0,
+                        1048
+                      ],
+                      [
+                        158,
+                        1016
+                      ],
+                      [
+                        250,
+                        1076
+                      ],
+                      [
+                        296,
+                        1138
+                      ],
+                      [
+                        344,
+                        1230
+                      ],
+                      [
+                        268,
+                        1292
+                      ],
+                      [
+                        248,
+                        1384
+                      ],
+                      [
+                        154,
+                        1352
+                      ],
+                      [
+                        110,
+                        1298
+                      ],
+                      [
+                        0,
+                        1326
+                      ]
+                    ],
+                    [
+                      [
+                        0,
+                        1394
+                      ],
+                      [
+                        98,
+                        1356
+                      ],
+                      [
+                        196,
+                        1370
+                      ],
+                      [
+                        284,
+                        1418
+                      ],
+                      [
+                        362,
+                        1474
+                      ],
+                      [
+                        328,
+                        1544
+                      ],
+                      [
+                        236,
+                        1570
+                      ],
+                      [
+                        166,
+                        1636
+                      ],
+                      [
+                        74,
+                        1618
+                      ],
+                      [
+                        0,
+                        1700
+                      ]
+                    ],
+                    [
+                      [
+                        2272,
+                        914
+                      ],
+                      [
+                        2402,
+                        834
+                      ],
+                      [
+                        2544,
+                        814
+                      ],
+                      [
+                        2544,
+                        1216
+                      ],
+                      [
+                        2432,
+                        1188
+                      ],
+                      [
+                        2348,
+                        1130
+                      ],
+                      [
+                        2316,
+                        1058
+                      ]
+                    ],
+                    [
+                      [
+                        2232,
+                        1268
+                      ],
+                      [
+                        2350,
+                        1220
+                      ],
+                      [
+                        2468,
+                        1274
+                      ],
+                      [
+                        2544,
+                        1334
+                      ],
+                      [
+                        2544,
+                        1904
+                      ],
+                      [
+                        2276,
+                        1904
+                      ],
+                      [
+                        2206,
+                        1818
+                      ],
+                      [
+                        2150,
+                        1730
+                      ],
+                      [
+                        2168,
+                        1654
+                      ],
+                      [
+                        2244,
+                        1616
+                      ],
+                      [
+                        2182,
+                        1524
+                      ],
+                      [
+                        2160,
+                        1434
+                      ]
+                    ],
+                    [
+                      [
+                        228,
+                        1724
+                      ],
+                      [
+                        396,
+                        1676
+                      ],
+                      [
+                        492,
+                        1714
+                      ],
+                      [
+                        552,
+                        1762
+                      ],
+                      [
+                        654,
+                        1788
+                      ],
+                      [
+                        700,
+                        1904
+                      ],
+                      [
+                        164,
+                        1904
+                      ],
+                      [
+                        132,
+                        1842
+                      ]
+                    ],
+                    [
+                      [
+                        1808,
+                        1720
+                      ],
+                      [
+                        1940,
+                        1698
+                      ],
+                      [
+                        2044,
+                        1724
+                      ],
+                      [
+                        2104,
+                        1802
+                      ],
+                      [
+                        2090,
+                        1904
+                      ],
+                      [
+                        1796,
+                        1904
+                      ],
+                      [
+                        1766,
+                        1828
+                      ]
+                    ]
+                  ]
+                },
+                {
+                  "id": "day-dust",
+                  "type": "particles",
+                  "kind": "dust",
+                  "count": 20,
+                  "size": 9,
+                  "speed": 14,
+                  "alpha": 0.22,
+                  "when": "day"
+                },
+                {
+                  "id": "fire-glow",
+                  "type": "glow",
+                  "anchor": "campfire",
+                  "radius": 360,
+                  "alpha": 0.13,
+                  "color": "#ff9b48",
+                  "when": "burning"
+                },
+                {
+                  "id": "campfire-sparks",
+                  "type": "particles",
+                  "kind": "spark",
+                  "anchor": "campfire",
+                  "count": 64,
+                  "rate": 12,
+                  "size": 13,
+                  "speed": 60,
+                  "alpha": 0.92,
+                  "when": "burning"
+                },
+                {
+                  "id": "night-fireflies",
+                  "type": "particles",
+                  "kind": "firefly",
+                  "count": 28,
+                  "size": 20,
+                  "speed": 10,
+                  "alpha": 0.75,
+                  "when": "night"
+                }
+              ],
+              "revision": "sunlight-1"
+            },
+            "state": {
+              "mood": "day",
+              "wind": 0.25,
+              "direction": 35,
+              "fog": 0.25,
+              "fire": true,
+              "wildlife": true
+            }
+          }
         }
       },
       "drawings": [],
       "tokens": [],
-      "lights": [],
+      "lights": [
+        {
+          "_id": "SatClearLight001",
+          "x": 1192,
+          "y": 1008,
+          "elevation": 0,
+          "rotation": 0,
+          "walls": true,
+          "vision": false,
+          "hidden": false,
+          "config": {
+            "bright": 10,
+            "dim": 20,
+            "angle": 360,
+            "color": "#ffb36a",
+            "alpha": 0.16,
+            "luminosity": 0.25,
+            "attenuation": 0.5,
+            "darkness": {
+              "min": 0,
+              "max": 1
+            }
+          },
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "tacticalLight": "campfire-v1"
+            }
+          }
+        }
+      ],
       "notes": [],
       "regions": [],
-      "sounds": [],
+      "sounds": [
+        {
+          "_id": "SatClearSound001",
+          "path": "modules/satoshi-clearing/assets/media/campfire.ogg",
+          "x": 1192,
+          "y": 1008,
+          "radius": 19.5,
+          "repeat": true,
+          "volume": 0.55,
+          "walls": false,
+          "easing": true,
+          "hidden": false,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "key": "campfire"
+            }
+          }
+        },
+        {
+          "_id": "SatClearSound002",
+          "path": "modules/satoshi-clearing/assets/media/forest.ogg",
+          "x": 1272,
+          "y": 952,
+          "radius": 79.44004028196359,
+          "repeat": true,
+          "volume": 0.28,
+          "walls": false,
+          "easing": false,
+          "hidden": false,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "key": "forest"
+            }
+          }
+        }
+      ],
       "templates": [],
       "tiles": [],
-      "walls": [],
+      "walls": [
+        {
+          "_id": "SatWall000000001",
+          "c": [
+            327,
+            184,
+            379,
+            171
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-nw",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000002",
+          "c": [
+            379,
+            171,
+            417,
+            218
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-nw",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000003",
+          "c": [
+            417,
+            218,
+            437,
+            269
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-nw",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000004",
+          "c": [
+            437,
+            269,
+            413,
+            303
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-nw",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000005",
+          "c": [
+            413,
+            303,
+            354,
+            299
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-nw",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000006",
+          "c": [
+            354,
+            299,
+            312,
+            276
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-nw",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000007",
+          "c": [
+            312,
+            276,
+            307,
+            233
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-nw",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000008",
+          "c": [
+            307,
+            233,
+            327,
+            184
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-nw",
+              "kind": "solid",
+              "edge": 7
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000009",
+          "c": [
+            830,
+            106,
+            895,
+            92
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-west",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000010",
+          "c": [
+            895,
+            92,
+            929,
+            144
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-west",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000011",
+          "c": [
+            929,
+            144,
+            936,
+            204
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-west",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000012",
+          "c": [
+            936,
+            204,
+            904,
+            238
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-west",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000013",
+          "c": [
+            904,
+            238,
+            846,
+            229
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-west",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000014",
+          "c": [
+            846,
+            229,
+            814,
+            197
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-west",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000015",
+          "c": [
+            814,
+            197,
+            830,
+            106
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-west",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000016",
+          "c": [
+            1664,
+            153,
+            1718,
+            141
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-east",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000017",
+          "c": [
+            1718,
+            141,
+            1759,
+            184
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-east",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000018",
+          "c": [
+            1759,
+            184,
+            1732,
+            270
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-east",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000019",
+          "c": [
+            1732,
+            270,
+            1712,
+            308
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-east",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000020",
+          "c": [
+            1712,
+            308,
+            1656,
+            298
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-east",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000021",
+          "c": [
+            1656,
+            298,
+            1622,
+            260
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-east",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000022",
+          "c": [
+            1622,
+            260,
+            1664,
+            153
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-north-east",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000023",
+          "c": [
+            2097,
+            442,
+            2152,
+            453
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-east-north",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000024",
+          "c": [
+            2152,
+            453,
+            2178,
+            501
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-east-north",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000025",
+          "c": [
+            2178,
+            501,
+            2147,
+            550
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-east-north",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000026",
+          "c": [
+            2147,
+            550,
+            2107,
+            593
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-east-north",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000027",
+          "c": [
+            2107,
+            593,
+            2051,
+            611
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-east-north",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000028",
+          "c": [
+            2051,
+            611,
+            2019,
+            586
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-east-north",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000029",
+          "c": [
+            2019,
+            586,
+            2046,
+            537
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-east-north",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000030",
+          "c": [
+            2046,
+            537,
+            2097,
+            442
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-east-north",
+              "kind": "solid",
+              "edge": 7
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000031",
+          "c": [
+            159,
+            745,
+            213,
+            761
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-west",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000032",
+          "c": [
+            213,
+            761,
+            258,
+            804
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-west",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000033",
+          "c": [
+            258,
+            804,
+            260,
+            856
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-west",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000034",
+          "c": [
+            260,
+            856,
+            224,
+            880
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-west",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000035",
+          "c": [
+            224,
+            880,
+            177,
+            855
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-west",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000036",
+          "c": [
+            177,
+            855,
+            150,
+            811
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-west",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000037",
+          "c": [
+            150,
+            811,
+            159,
+            745
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-west",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000038",
+          "c": [
+            87,
+            1352,
+            148,
+            1336
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-south-west",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000039",
+          "c": [
+            148,
+            1336,
+            200,
+            1370
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-south-west",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000040",
+          "c": [
+            200,
+            1370,
+            213,
+            1426
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-south-west",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000041",
+          "c": [
+            213,
+            1426,
+            171,
+            1471
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-south-west",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000042",
+          "c": [
+            171,
+            1471,
+            108,
+            1484
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-south-west",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000043",
+          "c": [
+            108,
+            1484,
+            63,
+            1432
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-south-west",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000044",
+          "c": [
+            63,
+            1432,
+            87,
+            1352
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "tree-south-west",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000045",
+          "c": [
+            781,
+            301,
+            832,
+            285
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-west",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000046",
+          "c": [
+            832,
+            285,
+            877,
+            305
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-west",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000047",
+          "c": [
+            877,
+            305,
+            899,
+            343
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-west",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000048",
+          "c": [
+            899,
+            343,
+            875,
+            370
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-west",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000049",
+          "c": [
+            875,
+            370,
+            825,
+            375
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-west",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000050",
+          "c": [
+            825,
+            375,
+            783,
+            352
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-west",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000051",
+          "c": [
+            783,
+            352,
+            781,
+            301
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-west",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000052",
+          "c": [
+            1077,
+            209,
+            1117,
+            200
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-mid",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000053",
+          "c": [
+            1117,
+            200,
+            1162,
+            222
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-mid",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000054",
+          "c": [
+            1162,
+            222,
+            1178,
+            251
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-mid",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000055",
+          "c": [
+            1178,
+            251,
+            1138,
+            270
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-mid",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000056",
+          "c": [
+            1138,
+            270,
+            1092,
+            263
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-mid",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000057",
+          "c": [
+            1092,
+            263,
+            1065,
+            238
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-mid",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000058",
+          "c": [
+            1065,
+            238,
+            1077,
+            209
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-mid",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000059",
+          "c": [
+            1346,
+            197,
+            1393,
+            186
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-east",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000060",
+          "c": [
+            1393,
+            186,
+            1434,
+            202
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-east",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000061",
+          "c": [
+            1434,
+            202,
+            1443,
+            240
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-east",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000062",
+          "c": [
+            1443,
+            240,
+            1411,
+            267
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-east",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000063",
+          "c": [
+            1411,
+            267,
+            1359,
+            267
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-east",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000064",
+          "c": [
+            1359,
+            267,
+            1332,
+            234
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-east",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000065",
+          "c": [
+            1332,
+            234,
+            1346,
+            197
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-north-east",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000066",
+          "c": [
+            482,
+            1565,
+            520,
+            1545
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-west",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000067",
+          "c": [
+            520,
+            1545,
+            558,
+            1570
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-west",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000068",
+          "c": [
+            558,
+            1570,
+            581,
+            1612
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-west",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000069",
+          "c": [
+            581,
+            1612,
+            559,
+            1653
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-west",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000070",
+          "c": [
+            559,
+            1653,
+            516,
+            1655
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-west",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000071",
+          "c": [
+            516,
+            1655,
+            480,
+            1625
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-west",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000072",
+          "c": [
+            480,
+            1625,
+            482,
+            1565
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-west",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000073",
+          "c": [
+            852,
+            1763,
+            891,
+            1745
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000074",
+          "c": [
+            891,
+            1745,
+            929,
+            1762
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000075",
+          "c": [
+            929,
+            1762,
+            953,
+            1798
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000076",
+          "c": [
+            953,
+            1798,
+            929,
+            1835
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000077",
+          "c": [
+            929,
+            1835,
+            882,
+            1850
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000078",
+          "c": [
+            882,
+            1850,
+            846,
+            1817
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000079",
+          "c": [
+            846,
+            1817,
+            852,
+            1763
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000080",
+          "c": [
+            1938,
+            1498,
+            1981,
+            1488
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-east",
+              "kind": "solid",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000081",
+          "c": [
+            1981,
+            1488,
+            2024,
+            1513
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-east",
+              "kind": "solid",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000082",
+          "c": [
+            2024,
+            1513,
+            2044,
+            1542
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-east",
+              "kind": "solid",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000083",
+          "c": [
+            2044,
+            1542,
+            2021,
+            1576
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-east",
+              "kind": "solid",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000084",
+          "c": [
+            2021,
+            1576,
+            1970,
+            1579
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-east",
+              "kind": "solid",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000085",
+          "c": [
+            1970,
+            1579,
+            1936,
+            1558
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-east",
+              "kind": "solid",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000086",
+          "c": [
+            1936,
+            1558,
+            1938,
+            1498
+          ],
+          "light": 10,
+          "move": 20,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "rock-south-east",
+              "kind": "solid",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000087",
+          "c": [
+            231,
+            923,
+            303,
+            902
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-west",
+              "kind": "brush",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000088",
+          "c": [
+            303,
+            902,
+            370,
+            938
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-west",
+              "kind": "brush",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000089",
+          "c": [
+            370,
+            938,
+            397,
+            997
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-west",
+              "kind": "brush",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000090",
+          "c": [
+            397,
+            997,
+            366,
+            1064
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-west",
+              "kind": "brush",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000091",
+          "c": [
+            366,
+            1064,
+            301,
+            1096
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-west",
+              "kind": "brush",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000092",
+          "c": [
+            301,
+            1096,
+            236,
+            1055
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-west",
+              "kind": "brush",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000093",
+          "c": [
+            236,
+            1055,
+            207,
+            992
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-west",
+              "kind": "brush",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000094",
+          "c": [
+            207,
+            992,
+            231,
+            923
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-west",
+              "kind": "brush",
+              "edge": 7
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000095",
+          "c": [
+            2033,
+            965,
+            2102,
+            943
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-east",
+              "kind": "brush",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000096",
+          "c": [
+            2102,
+            943,
+            2161,
+            988
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-east",
+              "kind": "brush",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000097",
+          "c": [
+            2161,
+            988,
+            2171,
+            1062
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-east",
+              "kind": "brush",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000098",
+          "c": [
+            2171,
+            1062,
+            2133,
+            1123
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-east",
+              "kind": "brush",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000099",
+          "c": [
+            2133,
+            1123,
+            2060,
+            1116
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-east",
+              "kind": "brush",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000100",
+          "c": [
+            2060,
+            1116,
+            2017,
+            1064
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-east",
+              "kind": "brush",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000101",
+          "c": [
+            2017,
+            1064,
+            2033,
+            965
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-east",
+              "kind": "brush",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000102",
+          "c": [
+            595,
+            1680,
+            631,
+            1653
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-west",
+              "kind": "brush",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000103",
+          "c": [
+            631,
+            1653,
+            695,
+            1662
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-west",
+              "kind": "brush",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000104",
+          "c": [
+            695,
+            1662,
+            729,
+            1711
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-west",
+              "kind": "brush",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000105",
+          "c": [
+            729,
+            1711,
+            711,
+            1767
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-west",
+              "kind": "brush",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000106",
+          "c": [
+            711,
+            1767,
+            644,
+            1778
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-west",
+              "kind": "brush",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000107",
+          "c": [
+            644,
+            1778,
+            595,
+            1736
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-west",
+              "kind": "brush",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000108",
+          "c": [
+            595,
+            1736,
+            595,
+            1680
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-west",
+              "kind": "brush",
+              "edge": 6
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000109",
+          "c": [
+            1600,
+            1673,
+            1655,
+            1650
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-east",
+              "kind": "brush",
+              "edge": 0
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000110",
+          "c": [
+            1655,
+            1650,
+            1710,
+            1671
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-east",
+              "kind": "brush",
+              "edge": 1
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000111",
+          "c": [
+            1710,
+            1671,
+            1739,
+            1720
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-east",
+              "kind": "brush",
+              "edge": 2
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000112",
+          "c": [
+            1739,
+            1720,
+            1718,
+            1776
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-east",
+              "kind": "brush",
+              "edge": 3
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000113",
+          "c": [
+            1718,
+            1776,
+            1655,
+            1787
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-east",
+              "kind": "brush",
+              "edge": 4
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000114",
+          "c": [
+            1655,
+            1787,
+            1609,
+            1745
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-east",
+              "kind": "brush",
+              "edge": 5
+            }
+          }
+        },
+        {
+          "_id": "SatWall000000115",
+          "c": [
+            1609,
+            1745,
+            1600,
+            1673
+          ],
+          "light": 10,
+          "move": 0,
+          "sight": 10,
+          "sound": 0,
+          "dir": 0,
+          "door": 0,
+          "ds": 0,
+          "flags": {
+            "satoshi-clearing": {
+              "managed": true,
+              "wallSet": "terrain-walls-v1",
+              "obstacle": "brush-south-east",
+              "kind": "brush",
+              "edge": 6
+            }
+          }
+        }
+      ],
       "folder": null,
-      "sort": 0
+      "sort": 0,
+      "backgroundColor": "#000000"
     }
   ],
   "actors": [],

@@ -1,4 +1,4 @@
-// Satoshi FX 0.2.0 - independent runtime for Foundry 13 / PIXI 7
+// Satoshi FX 0.2.1 + sunlight-1; Foundry 13 / PIXI 7
 function validatePreset(p) {
   const err = [];
   const finite = (n,min,max) => typeof n==="number"&&Number.isFinite(n)&&n>=min&&n<=max;
@@ -43,7 +43,7 @@ uniform mat3 translationMatrix; uniform mat3 projectionMatrix;
 varying vec2 vUv;
 void main(){vUv=aUvs;gl_Position=vec4((projectionMatrix*translationMatrix*vec3(aVertexPosition,1.0)).xy,0.0,1.0);}`;
   const WIND=`
-precision mediump float;
+precision highp float;
 varying vec2 vUv;
 uniform sampler2D uMap; uniform sampler2D uMask;
 uniform vec2 uSize; uniform vec2 uDir;
@@ -53,9 +53,12 @@ void main(){
  if(m<0.003){gl_FragColor=vec4(0.0);return;}
  vec2 p=vUv*uSize;
  float t=uTime;
- float w=sin(dot(p,vec2(.019,.011))+t*1.6)+.45*sin(dot(p,vec2(-.031,.016))-t*2.7)+.18*sin(dot(p,vec2(.07,.08))+t*3.2);
- float q=sin(dot(p,vec2(.012,-.023))+t*1.4);
- vec2 delta=(uDir*w+vec2(-uDir.y,uDir.x)*q*.45)*uAmp*uWind*m/uSize;
+ float phase=dot(p,vec2(.009,.013));
+ float a=sin(phase+t*1.570796);
+ float b=sin(phase*2.7+t*3.665191);
+ float gust=.68+.32*sin(t*.523599+dot(p,vec2(.0021,.0013)));
+ vec2 flow=uDir*(.70*a+.20*b)+vec2(-uDir.y,uDir.x)*(.29*a-.13*b);
+ vec2 delta=flow*(uAmp*sqrt(clamp(uWind,0.,1.))*gust*m)/uSize;
  vec2 uv=clamp(vUv+delta,vec2(.0001),vec2(.9999));
  vec4 c=texture2D(uMap,uv);
  gl_FragColor=vec4(c.rgb*m,c.a*m);
@@ -100,8 +103,11 @@ void main(){vec2 p=(vUv-.5)*2.;float r=length(p);
   }
   function makeMask(w,h,polys,owned){
     return texCanvas(w,h,(g)=>{
-      g.fillStyle="#fff";g.filter="blur(13px)";
-      for(const poly of polys){g.beginPath();poly.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();}
+      const c=document.createElement("canvas");c.width=w;c.height=h;
+      const m=c.getContext("2d");m.fillStyle="#fff";m.strokeStyle="#fff";m.lineWidth=22;m.lineJoin="round";
+      for(const poly of polys){m.globalCompositeOperation="source-over";m.beginPath();poly.forEach(([x,y],i)=>i?m.lineTo(x,y):m.moveTo(x,y));m.closePath();m.fill();m.globalCompositeOperation="destination-out";m.stroke();}
+      g.filter="blur(7px)";g.drawImage(c,0,0);g.filter="none";
+      c.width=c.height=1;
     },owned);
   }
   function particleTexture(kind,owned){
@@ -179,7 +185,7 @@ void main(){vec2 p=(vUv-.5)*2.;float r=length(p);
   function build(scene,preset,state,resources){
     const pix=P(),w=preset.resolution[0],h=preset.resolution[1],d=canvas.dimensions,ox=d.sceneX??0,oy=d.sceneY??0;
     const root=new pix.Container();root.eventMode="none";root.interactiveChildren=false;
-    root.elevation=0;root.sortLayer=foundry.canvas?.groups?.PrimaryCanvasGroup?.SORT_LAYERS?.DRAWINGS??600;root.sort=0;root.zIndex=0;
+    root.name="satoshi-fx-ground";root.elevation=0;root.sortLayer=foundry.canvas?.groups?.PrimaryCanvasGroup?.SORT_LAYERS?.TILES??500;root.sort=-20;root.zIndex=0;
     const owned=[],updates=[],ctx={root,owned,updates,w,h,ox,oy,preset,state};
     let clock=0;
     const ticker=canvas.app.ticker,tick=()=>{const dt=Math.min(.1,(ticker.deltaMS||16.7)/1000);clock+=dt;for(const f of updates)f(clock,dt);};
@@ -212,7 +218,16 @@ void main(){vec2 p=(vUv-.5)*2.;float r=length(p);
     const scene=globalThis.canvas?.ready?canvas.scene:null;
     const conf=local&&local.sceneId===scene?.id?local.conf:scene?.getFlag(MOD,"config");
     if(!scene||!conf||!canvas.primary||!P()){destroy();return;}
-    const preset=conf.preset,errors=validatePreset(preset);
+    let preset=conf.preset;
+    // Existing imported scenes contain an embedded copy of the old preset. Migrate
+    // only the known stock effects in memory; retain custom effects and flags.
+    if(preset?.id==="three-trails-clearing"&&preset.revision!=="sunlight-1"){
+      const stock=await getPreset("clearing");
+      if(ticket!==serial)return;
+      const canopy=stock.effects.find(e=>e.id==="canopies");
+      preset={...preset,revision:stock.revision,effects:preset.effects.filter(e=>e.id!=="fallen-leaves").map(e=>e.id==="canopies"?{...e,polygons:canopy.polygons,amplitude:canopy.amplitude}:e)};
+    }
+    const errors=validatePreset(preset);
     if(errors.length){destroy();throw Error(errors.join("; "));}
     if(scene.width!==preset.resolution[0]||scene.height!==preset.resolution[1]){destroy();throw Error("Scene dimensions must match SFX resolution exactly");}
     const state=validateState(conf.state??{});
@@ -240,7 +255,7 @@ void main(){vec2 p=(vUv-.5)*2.;float r=length(p);
   function requireScene(gm=true){if(gm&&!game.user.isGM)throw Error("GM only");if(!canvas.ready||!canvas.scene)throw Error("Open a scene first");return canvas.scene;}
   async function getPreset(name="clearing"){
     if(name!=="clearing")throw Error("Unknown bundled preset");
-    const r=await fetch("modules/"+MOD+"/presets/clearing.json");if(!r.ok)throw Error("Cannot load preset: "+r.status);return r.json();
+    const r=await fetch(foundry.utils.getRoute("modules/"+MOD+"/presets/clearing.json")+"?rev=sunlight-1");if(!r.ok)throw Error("Cannot load preset: "+r.status);return r.json();
   }
   function checked(preset,state,scene){
     const errors=validatePreset(preset);if(errors.length)throw Error(errors.join("; "));
@@ -248,7 +263,7 @@ void main(){vec2 p=(vUv-.5)*2.;float r=length(p);
     return {preset,state:validateState(state??{})};
   }
   const api={
-    version:"0.2.0",validate:validatePreset,getPreset,
+    version:"0.2.1",revision:"sunlight-1",validate:validatePreset,getPreset,
     async preview(preset="clearing",state={}){
       const scene=requireScene();const p=typeof preset==="string"?await getPreset(preset):preset;
       if(canvas.scene?.id!==scene.id)throw Error("Scene changed");

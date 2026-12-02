@@ -1,8 +1,8 @@
 {
   "id": "satoshi-clearing",
-  "title": "Satoshi — Поляна трёх троп",
-  "description": "Управляемая живая лесная поляна: состояния, видео, эффекты и звуки.",
-  "version": "0.2.0",
+  "title": "Three Trails Clearing",
+  "description": "An animated forest clearing with six map states, wildlife, weather, ambient sound, terrain walls, and native day/night lighting. Ready-to-import Adventure for Foundry VTT 13.",
+  "version": "0.3.1",
   "compatibility": {
     "minimum": "13",
     "verified": "13.351",
@@ -16,29 +16,24 @@
   "esmodules": [
     "scripts/main.mjs"
   ],
-  "styles": [],
   "relationships": {
     "requires": [
       {
         "id": "satoshi-fx",
         "type": "module",
         "compatibility": {
-          "minimum": "0.2.0"
+          "minimum": "0.2.1"
         },
         "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-fx/module.json"
       }
     ]
   },
-  "url": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/tree/main/modules/satoshi-clearing",
-  "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-clearing/module.json",
-  "download": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-clearing/0.2.0/satoshi-clearing.zip",
-  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/blob/main/modules/satoshi-clearing/README.md",
   "packs": [
     {
       "name": "adventures",
-      "label": "Поляна трёх троп — приключение",
-      "path": "packs/adventures",
+      "label": "Three Trails Clearing — Adventure",
       "type": "Adventure",
+      "path": "packs/adventures",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
@@ -47,7 +42,7 @@
   ],
   "packFolders": [
     {
-      "name": "Мастерская Сатоши — Поляна",
+      "name": "Three Trails Clearing",
       "sorting": "m",
       "color": "#485c47",
       "packs": [
@@ -55,5 +50,16 @@
       ],
       "folders": []
     }
-  ]
+  ],
+  "media": [
+    {
+      "type": "cover",
+      "url": "modules/satoshi-clearing/assets/cover.webp",
+      "caption": "Поляна трёх троп"
+    }
+  ],
+  "url": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules",
+  "manifest": "https://raw.githubusercontent.com/hauquynhgiao980-prog/Satoshi-Modules/install/satoshi-clearing/module.json",
+  "download": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/download/satoshi-clearing-v0.3.1/satoshi-clearing-0.3.1.zip",
+  "readme": "https://github.com/hauquynhgiao980-prog/Satoshi-Modules/releases/tag/satoshi-clearing-v0.3.1"
 }
